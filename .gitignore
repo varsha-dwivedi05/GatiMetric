@@ -18,7 +18,6 @@ env/
 # Raw datasets, local DB, runtime secrets & generated model binaries
 backend/data/raw/*
 !backend/data/raw/.gitkeep
-backend/artifacts/*.joblib
 backend/artifacts/*.db
 backend/artifacts/.jwt_secret
 mlruns/

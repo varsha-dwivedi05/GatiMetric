@@ -1,0 +1,7 @@
+.jwt_secret
+*.db
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/raw/*.csv

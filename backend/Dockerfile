@@ -13,13 +13,18 @@ COPY config ./config
 COPY data ./data
 COPY src ./src
 COPY api ./api
+COPY artifacts ./artifacts
 
 ENV PYTHONPATH=/app/src:/app \
     MPLCONFIGDIR=/tmp/mpl \
+    OMP_NUM_THREADS=1 \
+    LOKY_MAX_CPU_COUNT=1 \
     PORT=8000
 
-# Train model bundle during image build (uses NRCan CSV if present, else fallback)
-RUN python -m carbon_predictor.train && python -m carbon_predictor.evaluate
+# Only train if prebuilt artifacts are missing (keeps Render free-tier builds < 2 min)
+RUN if [ ! -f artifacts/model_bundle.joblib ]; then \
+      python -m carbon_predictor.train && python -m carbon_predictor.evaluate; \
+    fi
 
 EXPOSE 8000
 CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
