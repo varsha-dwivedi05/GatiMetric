@@ -1,0 +1,233 @@
+# Transparent, cited emission factors & editable assumptions for India.
+# Keep EVERY non-ML assumption here so users and auditors can inspect or override it.
+
+metadata:
+  region: India
+  brand: GatiMetric
+  last_reviewed: "2026-12"
+  notes: >
+    Tailpipe fuel factors follow India GHG Program (Shakti Sustainable Energy Foundation)
+    and IPCC 2006 Tier 1 guidelines. Grid factors follow Central Electricity Authority (CEA)
+    CO2 Baseline Database for the Indian Power Sector (v22.0, FY 2025-26). Non-4W
+    reference factors (2W/3W/LCV) follow India GHG Program (2015) and are kept separate
+    from the 4W spec-only ML model. Upfront battery manufacturing debt, real-world traffic
+    uplift, AT&C / T&D grid loss, and fuel prices are transparent, user-adjustable assumptions.
+
+grid_intensity_gco2_per_kwh:
+  default_preset: india_national_fy25_26
+  unified_grid_note: >
+    India operates one unified synchronous national electricity grid. CEA publishes
+    a single national weighted-average baseline (not state-wise official factors).
+  presets:
+    india_national_fy25_26:
+      label: "India National Grid (CEA FY 2025–26)"
+      short_label: "CEA FY25–26"
+      gco2_per_kwh: 675.0
+      operating_margin_gco2: 963.0
+      build_margin_gco2: 446.0
+      combined_margin_gco2: 705.0
+      version: "v22.0"
+      source: "CEA CO2 Baseline Database v22.0 FY 2025–26 weighted average (675 g/kWh; OM 963, BM 446, CM 705 g/kWh)"
+    india_national_fy24_25:
+      label: "India National Grid (CEA FY 2024–25)"
+      short_label: "CEA FY24–25"
+      gco2_per_kwh: 710.0
+      version: "v21.0"
+      source: "CEA CO2 Baseline Database FY 2024–25 weighted average (0.710 tCO2/MWh)"
+    india_national_fy23_24:
+      label: "India National Grid (CEA FY 2023–24)"
+      short_label: "CEA FY23–24"
+      gco2_per_kwh: 727.0
+      version: "v20.0"
+      source: "CEA CO2 Baseline Database FY 2023–24 weighted average (0.727 tCO2/MWh)"
+    solar_assisted_home:
+      label: "Solar-Assisted Home Charging (Illustrative)"
+      short_label: "Solar Mix"
+      gco2_per_kwh: 220.0
+      source: "Illustrative mix (~70% rooftop solar + ~30% national grid)"
+    green_tariff_renewable:
+      label: "100% Renewable / Green Tariff (Illustrative)"
+      short_label: "Renewable Tariff"
+      gco2_per_kwh: 45.0
+      source: "Illustrative lifecycle emissions for solar/wind power procurement"
+
+# Direct Tank-to-Wheel (TTW) CO2 factors
+fuel_emission_factors:
+  Petrol:
+    kg_co2_per_unit: 2.31
+    unit: "L"
+    wtt_multiplier: 1.21
+    source: "IPCC 2006 / India GHG Program fossil petrol reference"
+  "Premium Petrol":
+    kg_co2_per_unit: 2.31
+    unit: "L"
+    wtt_multiplier: 1.22
+    source: "IPCC 2006 / India GHG Program petrol reference"
+  "Petrol (E20)":
+    kg_co2_per_unit: 1.85
+    gross_kg_co2_per_unit_low: 2.18
+    gross_kg_co2_per_unit_high: 2.22
+    unit: "L"
+    wtt_multiplier: 1.20
+    biogenic_note: >
+      IPCC 2006 excludes biogenic ethanol CO2 from the direct fossil tailpipe factor
+      (1.85 kg fossil CO2/L net vs. ~2.18–2.22 kg CO2/L gross combustion CO2).
+      E20 blends also carry a typical ~3–6% volumetric fuel-economy energy penalty
+      compared to E0/E10 petrol; spec-only ML predicts the Petrol baseline and computes
+      fuel volume/cost from Petrol consumption consistently.
+    source: "IPCC 2006 net fossil basis for 20% ethanol blend (1.85 kg fossil CO2/L; ~2.18–2.22 kg/L gross)"
+  Diesel:
+    kg_co2_per_unit: 2.68
+    unit: "L"
+    wtt_multiplier: 1.20
+    source: "IPCC 2006 / India GHG Program HSD diesel reference"
+  CNG:
+    kg_co2_per_unit: 2.69
+    unit: "kg"
+    wtt_multiplier: 1.15
+    source: "India GHG Program / Shakti CNG factor (kg CO2 per kg fuel)"
+  Hybrid:
+    kg_co2_per_unit: 2.31
+    unit: "L"
+    wtt_multiplier: 1.21
+    source: "Petrol-hybrid TTW factor applied to actual petrol consumption"
+  E85:
+    kg_co2_per_unit: 1.61
+    unit: "L"
+    wtt_multiplier: 1.25
+    source: "Approximate fossil-equivalent factor for E85 (NRCan compatibility)"
+  Electric:
+    kg_co2_per_unit: 0.0
+    unit: "kWh"
+    wtt_multiplier: 1.0
+    source: "Zero tailpipe CO2; upstream power generation calculated via CEA grid factor"
+
+ev_defaults:
+  charging_loss_fraction: 0.10
+  td_loss_fraction: 0.15
+  td_loss_source: "Illustrative India AT&C / T&D distribution loss (~15%; busbar multiplier 1 / (1 - 0.15) = 1.176x)"
+  coal_wtt_asymmetry_note: >
+    Upstream coal mining, washing, and rail-freight WTT emissions are NOT included in CEA's
+    busbar generation factor (unlike liquid-fuel WTT multipliers). Comparing WTW fossil fuel
+    against CEA-only EV emissions introduces a modest upstream-boundary asymmetry.
+  battery_manufacturing_kg_co2_per_kwh: 75.0
+  battery_manufacturing_source: "Illustrative literature midpoint (60–100 kg CO2e/kWh pack)"
+  default_battery_kwh: 40.0
+  default_kwh_per_100km: 14.0
+  class_ev_benchmarks_kwh_per_100km:
+    "Two-Wheeler (≤100cc)": 2.4
+    "Two-Wheeler (100–150cc)": 2.8
+    "Two-Wheeler (>150cc)": 3.5
+    "Two-Wheeler": 2.6
+    "Three-Wheeler": 7.0
+    "Subcompact": 12.5
+    "Compact": 13.0
+    "Mid-size": 13.5
+    "SUV - Small": 14.5
+    "SUV - Standard": 18.5
+    "Van - Passenger": 21.0
+    "Pickup Truck - Standard": 24.0
+    "LCV (<3.5T)": 28.0
+
+# Non-4W India GHG Program (2015) reference factors — routed via factor_lookup, NOT 4W ML.
+non_4w_reference_factors:
+  source: "India GHG Program (2015) reference factors — outside 4W ML domain; editable assumptions."
+  two_wheeler_ice_range_g_per_km: [29.0, 54.2]
+  classes:
+    "Two-Wheeler (≤100cc)":
+      display_label: "2W Commuter / Scooter (≤100cc)"
+      fuel_factors_g_per_km:
+        Petrol: 29.0
+        "Premium Petrol": 29.0
+        "Petrol (E20)": 23.2
+      default_fuel_consumption:
+        Petrol: 1.8
+        "Premium Petrol": 1.8
+        "Petrol (E20)": 1.8
+      default_ev_kwh_per_100km: 2.4
+      default_ev_battery_kwh: 2.5
+    "Two-Wheeler (100–150cc)":
+      display_label: "2W Commuter Motorcycle (100–150cc)"
+      fuel_factors_g_per_km:
+        Petrol: 38.0
+        "Premium Petrol": 38.0
+        "Petrol (E20)": 30.4
+      default_fuel_consumption:
+        Petrol: 2.0
+        "Premium Petrol": 2.0
+        "Petrol (E20)": 2.0
+      default_ev_kwh_per_100km: 2.8
+      default_ev_battery_kwh: 3.0
+    "Two-Wheeler (>150cc)":
+      display_label: "2W Performance (>150cc)"
+      fuel_factors_g_per_km:
+        Petrol: 54.2
+        "Premium Petrol": 54.2
+        "Petrol (E20)": 43.4
+      default_fuel_consumption:
+        Petrol: 2.9
+        "Premium Petrol": 2.9
+        "Petrol (E20)": 2.9
+      default_ev_kwh_per_100km: 3.5
+      default_ev_battery_kwh: 4.0
+    "Two-Wheeler":
+      display_label: "2W Two-Wheeler (General)"
+      fuel_factors_g_per_km:
+        Petrol: 38.0
+        "Premium Petrol": 38.0
+        "Petrol (E20)": 30.4
+      default_fuel_consumption:
+        Petrol: 2.0
+        "Premium Petrol": 2.0
+        "Petrol (E20)": 2.0
+      default_ev_kwh_per_100km: 2.6
+      default_ev_battery_kwh: 3.0
+    "Three-Wheeler":
+      display_label: "3W Auto-Rickshaw / Cargo"
+      fuel_factors_g_per_km:
+        CNG: 107.7
+        Petrol: 113.5
+        "Premium Petrol": 113.5
+        "Petrol (E20)": 90.8
+        Diesel: 132.2
+      default_fuel_consumption:
+        CNG: 3.8
+        Petrol: 4.5
+        "Premium Petrol": 4.5
+        "Petrol (E20)": 4.5
+        Diesel: 4.9
+      default_ev_kwh_per_100km: 7.0
+      default_ev_battery_kwh: 7.5
+    "LCV (<3.5T)":
+      display_label: "LDV / LCV (<3.5T)"
+      fuel_factors_g_per_km:
+        Diesel: 307.0
+        Petrol: 280.0
+        "Petrol (E20)": 224.0
+        CNG: 245.0
+      default_fuel_consumption:
+        Diesel: 11.4
+        Petrol: 12.1
+        "Petrol (E20)": 12.1
+        CNG: 9.1
+      default_ev_kwh_per_100km: 28.0
+      default_ev_battery_kwh: 38.0
+
+real_world_uplift:
+  highway: 1.05
+  mixed: 1.18
+  city_india_traffic: 1.32
+  source: "Editable assumption for ARAI/lab-cycle vs. real-world Indian driving gap"
+
+# Editable indicative Indian retail energy prices (INR)
+default_prices_inr:
+  petrol_per_l: 103.0
+  diesel_per_l: 90.0
+  cng_per_kg: 80.0
+  electricity_per_kwh: 8.5
+
+# Reference context equivalents (for human-readable output only)
+context:
+  annual_tree_absorption_kg_co2: 21.0
+  tree_source: "Illustrative mature tree annual CO2 uptake (~21 kg/year)"
+  anomaly_tolerance_fraction: 0.12

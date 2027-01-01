@@ -1,0 +1,58 @@
+label,segment,fuel_type,engine_size,cylinders,transmission,vehicle_class,fuel_consumption,kwh_per_100km,battery_kwh,indicative_price_inr,notes
+Petrol Hatchback (Compact 1.2L),Hatchback,Petrol,1.2,4,M5,Compact,5.9,0,0,750000,Indicative Indian reference (editable) — ~17 km/L petrol hatchback
+Maruti Swift / Baleno style (1.2L MT),Hatchback,Petrol,1.2,3,M5,Compact,4.9,0,0,780000,Indicative reference (editable) — ~20.4 km/L efficient city hatchback
+Maruti WagonR CNG style (1.0L MT),Hatchback,CNG,1.0,3,M5,Subcompact,3.6,0,0,690000,Indicative reference (editable) — ~27.8 km/kg city CNG hatchback
+Maruti Alto / Entry Hatch (1.0L AMT),Hatchback,Petrol,1.0,3,AM5,Subcompact,4.8,0,0,580000,Indicative reference (editable) — ~20.8 km/L entry AMT hatchback
+Hyundai i20 style (1.2L IVT),Hatchback,Petrol,1.2,4,AV,Compact,5.7,0,0,920000,Indicative reference (editable) — ~17.5 km/L CVT premium hatchback
+Tata Altroz Diesel style (1.5L MT),Hatchback,Diesel,1.5,4,M5,Compact,4.5,0,0,950000,Indicative reference (editable) — ~22.2 km/L diesel hatchback
+Petrol (E20) Hatchback (1.2L),Hatchback,Petrol (E20),1.2,4,M5,Compact,6.1,0,0,750000,Indicative reference (editable) — E20 blend (~3% energy penalty)
+CNG Hatchback (Factory 1.2L),Hatchback,CNG,1.2,4,M5,Compact,4.1,0,0,850000,Indicative reference (editable) — factory CNG (~24.4 km/kg)
+AMT Petrol Hatchback (1.0L),Hatchback,Petrol,1.0,3,AM5,Subcompact,5.2,0,0,640000,Indicative reference (editable) — entry 1.0L AMT city hatchback
+Tata Tiago EV style (24 kWh),Hatchback,Electric,0.0,0,AV,Compact,0,12.5,24.0,980000,Indicative reference (editable) — compact urban EV hatchback
+MG Comet EV style (17.3 kWh),Hatchback,Electric,0.0,0,AV,Subcompact,0,10.5,17.3,790000,Indicative reference (editable) — micro city EV
+Tata Punch EV style (35 kWh),Hatchback,Electric,0.0,0,AV,Compact,0,13.0,35.0,1250000,Indicative reference (editable) — long-range city EV hatchback
+Petrol Compact SUV (1.5L AT),SUV,Petrol,1.5,4,A6,SUV - Small,7.6,0,0,1350000,Indicative reference (editable) — ~13.2 km/L petrol compact SUV
+Hyundai Creta Petrol style (1.5L IVT),SUV,Petrol,1.5,4,AV,SUV - Small,6.9,0,0,1580000,Indicative reference (editable) — ~14.5 km/L CVT compact SUV
+Hyundai Creta Diesel style (1.5L AT),SUV,Diesel,1.5,4,A6,SUV - Small,5.7,0,0,1750000,Indicative reference (editable) — ~17.5 km/L diesel SUV
+Kia Seltos Turbo Petrol style (1.5L DCT),SUV,Petrol,1.5,4,AM7,SUV - Small,6.8,0,0,1790000,Indicative reference (editable) — ~14.7 km/L turbo-petrol SUV
+Maruti Brezza CNG style (1.5L MT),SUV,CNG,1.5,4,M5,SUV - Small,4.6,0,0,1180000,Indicative reference (editable) — ~21.7 km/kg factory CNG SUV
+Tata Nexon Petrol style (1.2L DCT),SUV,Petrol,1.2,3,AM7,SUV - Small,6.7,0,0,1220000,Indicative reference (editable) — ~14.9 km/L sub-4m turbo SUV
+Tata Nexon Diesel style (1.5L AMT),SUV,Diesel,1.5,4,AM6,SUV - Small,5.1,0,0,1380000,Indicative reference (editable) — ~19.6 km/L sub-4m diesel SUV
+Tata Nexon EV style (40.5 kWh),SUV,Electric,0.0,0,AV,SUV - Small,0,14.5,40.5,1650000,Indicative reference (editable) — mid-pack compact EV SUV
+Tata Curvv / ZS EV style (50 kWh),SUV,Electric,0.0,0,AV,SUV - Small,0,15.2,50.3,2050000,Indicative reference (editable) — extended-range EV SUV
+MG Windsor EV style (38 kWh),SUV,Electric,0.0,0,AV,SUV - Small,0,13.8,38.0,1450000,Indicative reference (editable) — spacious city crossover EV
+Grand Vitara / Hyryder Hybrid style (1.5L),SUV,Hybrid,1.5,3,AV,SUV - Small,4.4,0,0,1900000,Indicative reference (editable) — ~22.7 km/L strong-hybrid SUV
+Toyota Innova Hycross Hybrid style (2.0L),SUV,Hybrid,2.0,4,AV,Van - Passenger,5.3,0,0,2850000,Indicative reference (editable) — ~18.9 km/L strong-hybrid MPV
+Toyota Innova Crysta Diesel style (2.4L),SUV,Diesel,2.4,4,M5,Van - Passenger,8.3,0,0,2350000,Indicative reference (editable) — ~12 km/L fleet diesel MPV
+Maruti Ertiga CNG style (1.5L MT),SUV,CNG,1.5,4,M5,Van - Passenger,4.5,0,0,1250000,Indicative reference (editable) — ~22.2 km/kg 7-seat CNG MPV
+Mahindra Scorpio-N Diesel style (2.2L AT),SUV,Diesel,2.2,4,A6,SUV - Standard,8.9,0,0,2250000,Indicative reference (editable) — 7-seat ladder-frame diesel SUV
+Mahindra XUV700 Petrol style (2.0L AT),SUV,Petrol,2.0,4,A6,SUV - Standard,10.2,0,0,2100000,Indicative reference (editable) — 7-seat turbo-petrol SUV
+Mahindra XUV400 EV style (39.4 kWh),SUV,Electric,0.0,0,AV,SUV - Small,0,14.8,39.4,1690000,Indicative reference (editable) — compact Indian EV SUV
+Honda City Petrol style (1.5L CVT),Sedan,Petrol,1.5,4,AV,Mid-size,6.4,0,0,1450000,Indicative reference (editable) — ~15.6 km/L mid-size petrol sedan
+Honda City e:HEV Hybrid style (1.5L),Sedan,Hybrid,1.5,4,AV,Mid-size,4.1,0,0,1980000,Indicative reference (editable) — ~24.4 km/L strong-hybrid sedan
+Hyundai Verna / Slavia Turbo style (1.5L DSG),Sedan,Petrol,1.5,4,AM7,Mid-size,6.5,0,0,1650000,Indicative reference (editable) — ~15.4 km/L turbo-petrol sedan
+Maruti Dzire Petrol style (1.2L AMT),Sedan,Petrol,1.2,3,AM5,Compact,4.8,0,0,840000,Indicative reference (editable) — ~20.8 km/L compact sedan
+Maruti Dzire Tour S CNG style (1.2L MT),Sedan,CNG,1.2,4,M5,Compact,3.9,0,0,920000,Indicative reference (editable) — ~25.6 km/kg fleet CNG sedan
+Honda Amaze Petrol style (1.2L CVT),Sedan,Petrol,1.2,4,AV,Compact,5.8,0,0,950000,Indicative reference (editable) — ~17.2 km/L compact CVT sedan
+Tata Tigor EV style (26 kWh),Sedan,Electric,0.0,0,AV,Compact,0,13.0,26.0,1280000,Indicative reference (editable) — commercial cab EV sedan
+BYD Seal / Mid-size EV Sedan style (61 kWh),Sedan,Electric,0.0,0,AV,Mid-size,0,13.8,61.0,2950000,Indicative reference (editable) — long-range EV sedan
+Hero Splendor style (100cc Bike),Two-Wheeler,Petrol,0.1,1,M4,Two-Wheeler (≤100cc),1.6,0,0,82000,Indicative reference (editable) — ~62 km/L commuter motorcycle
+Honda Activa style (110cc Scooter),Two-Wheeler,Petrol,0.11,1,AV,Two-Wheeler (≤100cc),1.9,0,0,88000,Indicative reference (editable) — ~52 km/L gearless scooter
+TVS Jupiter / Access style (125cc Scooter),Two-Wheeler,Petrol,0.125,1,AV,Two-Wheeler (100–150cc),2.0,0,0,98000,Indicative reference (editable) — ~50 km/L 125cc scooter
+Honda Shine / Pulsar 125 style (125cc Bike),Two-Wheeler,Petrol,0.125,1,M5,Two-Wheeler (100–150cc),1.9,0,0,102000,Indicative reference (editable) — ~52 km/L 125cc bike
+Bajaj Pulsar / Apache 160–200cc style,Two-Wheeler,Petrol,0.2,1,M5,Two-Wheeler (>150cc),2.6,0,0,155000,Indicative reference (editable) — ~38 km/L street motorcycle
+Royal Enfield Classic 350 style (350cc),Two-Wheeler,Petrol,0.35,1,M5,Two-Wheeler (>150cc),3.0,0,0,215000,Indicative reference (editable) — ~33 km/L cruiser motorcycle
+Ather 450X style (3.7 kWh E-Scooter),Two-Wheeler,Electric,0.0,0,AV,Two-Wheeler (≤100cc),0,2.6,3.7,145000,Indicative reference (editable) — performance urban e-scooter
+Ola S1 / iQube style (3.0 kWh E-Scooter),Two-Wheeler,Electric,0.0,0,AV,Two-Wheeler (≤100cc),0,2.4,3.0,118000,Indicative reference (editable) — everyday family e-scooter
+Revolt RV400 style (3.2 kWh E-Bike),Two-Wheeler,Electric,0.0,0,AV,Two-Wheeler (100–150cc),0,3.1,3.2,140000,Indicative reference (editable) — commuter electric motorcycle
+Bajaj RE CNG style (3W Auto),Three-Wheeler,CNG,0.2,1,M4,Three-Wheeler,3.8,0,0,265000,Indicative reference (editable) — India GHG reference CNG auto
+Petrol Auto-Rickshaw (3W),Three-Wheeler,Petrol,0.2,1,M4,Three-Wheeler,4.5,0,0,235000,Indicative reference (editable) — India GHG reference petrol auto
+Diesel Auto-Rickshaw (3W),Three-Wheeler,Diesel,0.4,1,M4,Three-Wheeler,4.9,0,0,285000,Indicative reference (editable) — India GHG reference diesel auto
+Mahindra Treo / Piaggio Ape E-City style (3W),Three-Wheeler,Electric,0.0,0,AV,Three-Wheeler,0,7.0,7.5,355000,Indicative reference (editable) — passenger e-auto (~7.0 kWh/100km)
+E-Rickshaw (Lead/Li-ion 5 kWh),Three-Wheeler,Electric,0.0,0,AV,Three-Wheeler,0,6.2,5.0,175000,Indicative reference (editable) — neighborhood low-speed e-rickshaw
+Tata Ace Gold Diesel style (LCV),LCV,Diesel,0.7,2,M5,LCV (<3.5T),6.8,0,0,680000,Indicative reference (editable) — mini cargo diesel truck
+Tata Ace CNG style (LCV),LCV,CNG,0.7,2,M5,LCV (<3.5T),5.2,0,0,660000,Indicative reference (editable) — mini cargo CNG truck
+Ashok Leyland Dost / Bolero Pickup style (LCV),LCV,Diesel,2.5,4,M5,LCV (<3.5T),11.4,0,0,1050000,Indicative reference (editable) — India GHG 2015 LDV/LCV factor (307 g/km base)
+CNG Light Cargo Truck (<3.5T),LCV,CNG,1.5,4,M5,LCV (<3.5T),9.1,0,0,980000,Indicative reference (editable) — intra-city CNG light cargo truck
+Tata Ace EV style (21.3 kWh LCV),LCV,Electric,0.0,0,AV,LCV (<3.5T),0,21.0,21.3,1080000,Indicative reference (editable) — last-mile electric mini-truck
+Electric Delivery Van (38 kWh LCV),LCV,Electric,0.0,0,AV,LCV (<3.5T),0,28.0,38.0,1650000,Indicative reference (editable) — urban last-mile electric cargo van

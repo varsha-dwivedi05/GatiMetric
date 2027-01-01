@@ -1,0 +1,26 @@
+{
+  "model_name": "HistGradientBoosting",
+  "data_source": "nrcan_co2_canada",
+  "physics_benchmark": {
+    "mae": 3.41,
+    "rmse": 4.047,
+    "r2": 0.995,
+    "n_rows": 2028
+  },
+  "best_model_test_metrics": {
+    "mae": 16.673,
+    "rmse": 24.162,
+    "r2": 0.8207
+  },
+  "interval_calibration": {
+    "target_coverage": 0.9,
+    "empirical_test_coverage": 0.9038,
+    "avg_interval_width_g_per_km": 69.48,
+    "cqr_q_hat": 7.978
+  },
+  "plots": [
+    "pred_vs_actual.png",
+    "residuals_by_fuel.png",
+    "model_comparison_cv.png"
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "model_name": "HistGradientBoosting",
+  "lightgbm_available": true,
+  "data_source": "nrcan_co2_canada",
+  "data_source_label": "NRCan / CO\u2082 Emissions Canada (Real Dataset)",
+  "data_hash": "adb157dccde5d954",
+  "total_rows": 10060,
+  "dropped_invalid_rows": 0,
+  "train_rows": 8032,
+  "test_rows": 2028,
+  "split_strategy": "GroupShuffleSplit + 5-fold GroupKFold (by Make+Model)",
+  "physics_benchmark": {
+    "mae": 3.41,
+    "rmse": 4.047,
+    "r2": 0.995,
+    "n_rows": 2028
+  },
+  "best_model_test_metrics": {
+    "mae": 16.673,
+    "rmse": 24.162,
+    "r2": 0.8207
+  },
+  "interval_calibration": {
+    "target_coverage": 0.9,
+    "empirical_test_coverage": 0.9038,
+    "avg_interval_width_g_per_km": 69.48,
+    "cqr_q_hat": 7.978
+  },
+  "cv_results": [
+    {
+      "name": "HistGradientBoosting",
+      "cv_mae_mean": 14.992,
+      "cv_mae_std": 0.493,
+      "cv_rmse_mean": 20.471,
+      "cv_rmse_std": 0.686,
+      "cv_r2_mean": 0.8874,
+      "cv_r2_std": 0.0067,
+      "cv_time_s": 4.97
+    },
+    {
+      "name": "LightGBM",
+      "cv_mae_mean": 15.067,
+      "cv_mae_std": 0.548,
+      "cv_rmse_mean": 20.54,
+      "cv_rmse_std": 0.807,
+      "cv_r2_mean": 0.8866,
+      "cv_r2_std": 0.0086,
+      "cv_time_s": 2.27
+    },
+    {
+      "name": "RandomForest",
+      "cv_mae_mean": 15.21,
+      "cv_mae_std": 0.374,
+      "cv_rmse_mean": 21.069,
+      "cv_rmse_std": 0.653,
+      "cv_r2_mean": 0.8806,
+      "cv_r2_std": 0.0082,
+      "cv_time_s": 2.84
+    },
+    {
+      "name": "Ridge",
+      "cv_mae_mean": 19.447,
+      "cv_mae_std": 1.006,
+      "cv_rmse_mean": 25.734,
+      "cv_rmse_std": 1.79,
+      "cv_r2_mean": 0.8222,
+      "cv_r2_std": 0.0175,
+      "cv_time_s": 0.14
+    },
+    {
+      "name": "LinearRegression",
+      "cv_mae_mean": 19.456,
+      "cv_mae_std": 0.991,
+      "cv_rmse_mean": 25.75,
+      "cv_rmse_std": 1.774,
+      "cv_r2_mean": 0.8219,
+      "cv_r2_std": 0.0174,
+      "cv_time_s": 0.18
+    },
+    {
+      "name": "DummyBaseline",
+      "cv_mae_mean": 48.938,
+      "cv_mae_std": 1.805,
+      "cv_rmse_mean": 61.469,
+      "cv_rmse_std": 1.535,
+      "cv_r2_mean": -0.0141,
+      "cv_r2_std": 0.0187,
+      "cv_time_s": 0.12
+    }
+  ],
+  "global_shap_importance": [
+    {
+      "feature": "engine_size",
+      "label": "Engine Size (L)",
+      "mean_abs_shap_g_per_km": 38.618
+    },
+    {
+      "feature": "cylinders",
+      "label": "Cylinders",
+      "mean_abs_shap_g_per_km": 8.55
+    },
+    {
+      "feature": "vehicle_class",
+      "label": "Vehicle Class",
+      "mean_abs_shap_g_per_km": 7.632
+    },
+    {
+      "feature": "transmission_type",
+      "label": "Transmission",
+      "mean_abs_shap_g_per_km": 5.247
+    },
+    {
+      "feature": "vehicle_size_tier",
+      "label": "Size Tier",
+      "mean_abs_shap_g_per_km": 4.329
+    },
+    {
+      "feature": "fuel_type",
+      "label": "Fuel Type",
+      "mean_abs_shap_g_per_km": 3.887
+    },
+    {
+      "feature": "gear_count",
+      "label": "Gear Count",
+      "mean_abs_shap_g_per_km": 3.145
+    },
+    {
+      "feature": "displacement_per_cylinder",
+      "label": "Displacement / Cylinder (L)",
+      "mean_abs_shap_g_per_km": 2.518
+    }
+  ],
+  "slice_metrics_by_fuel": [
+    {
+      "group": "Petrol",
+      "count": 1016,
+      "mae": 14.797,
+      "rmse": 19.48,
+      "r2": 0.8676
+    },
+    {
+      "group": "Premium Petrol",
+      "count": 893,
+      "mae": 19.175,
+      "rmse": 29.132,
+      "r2": 0.7564
+    },
+    {
+      "group": "E85",
+      "count": 70,
+      "mae": 12.092,
+      "rmse": 16.487,
+      "r2": 0.8236
+    },
+    {
+      "group": "Diesel",
+      "count": 49,
+      "mae": 16.516,
+      "rmse": 20.917,
+      "r2": 0.5145
+    }
+  ],
+  "slice_metrics_by_class": [
+    {
+      "group": "SUV - Small",
+      "count": 432,
+      "mae": 13.551,
+      "rmse": 17.074,
+      "r2": 0.6864
+    },
+    {
+      "group": "Mid-size",
+      "count": 306,
+      "mae": 15.252,
+      "rmse": 21.477,
+      "r2": 0.8427
+    },
+    {
+      "group": "Compact",
+      "count": 266,
+      "mae": 14.194,
+      "rmse": 19.801,
+      "r2": 0.8052
+    },
+    {
+      "group": "SUV - Standard",
+      "count": 243,
+      "mae": 17.613,
+      "rmse": 23.672,
+      "r2": 0.7255
+    },
+    {
+      "group": "Subcompact",
+      "count": 156,
+      "mae": 20.285,
+      "rmse": 28.421,
+      "r2": 0.6662
+    },
+    {
+      "group": "Pickup Truck - Standard",
+      "count": 146,
+      "mae": 21.103,
+      "rmse": 32.636,
+      "r2": 0.3435
+    },
+    {
+      "group": "Full-size",
+      "count": 116,
+      "mae": 15.903,
+      "rmse": 20.388,
+      "r2": 0.8495
+    },
+    {
+      "group": "Two-seater",
+      "count": 116,
+      "mae": 29.238,
+      "rmse": 46.485,
+      "r2": 0.698
+    },
+    {
+      "group": "Pickup Truck - Small",
+      "count": 82,
+      "mae": 20.258,
+      "rmse": 22.967,
+      "r2": 0.4893
+    },
+    {
+      "group": "Minicompact",
+      "count": 74,
+      "mae": 11.829,
+      "rmse": 16.135,
+      "r2": 0.8456
+    },
+    {
+      "group": "Station wagon - Small",
+      "count": 38,
+      "mae": 19.117,
+      "rmse": 25.041,
+      "r2": -2.1587
+    },
+    {
+      "group": "Minivan",
+      "count": 22,
+      "mae": 16.265,
+      "rmse": 19.493,
+      "r2": -0.2467
+    },
+    {
+      "group": "Special Purpose Vehicle",
+      "count": 17,
+      "mae": 4.353,
+      "rmse": 6.562,
+      "r2": 0.7258
+    },
+    {
+      "group": "Van - Passenger",
+      "count": 11,
+      "mae": 4.023,
+      "rmse": 5.837,
+      "r2": 0.9803
+    }
+  ],
+  "training_quantiles": {
+    "engine_size": {
+      "p01": 1.3,
+      "p99": 6.6,
+      "median": 3.0
+    },
+    "cylinders": {
+      "p01": 3.0,
+      "p99": 12.0,
+      "median": 6.0
+    },
+    "gear_count": {
+      "p01": 0.0,
+      "p99": 10.0,
+      "median": 7.0
+    },
+    "displacement_per_cylinder": {
+      "p01": 0.35,
+      "p99": 0.775,
+      "median": 0.5
+    }
+  },
+  "known_categories": {
+    "fuel_type": [
+      "CNG",
+      "Diesel",
+      "E85",
+      "Petrol",
+      "Premium Petrol"
+    ],
+    "vehicle_class": [
+      "Compact",
+      "Full-size",
+      "Mid-size",
+      "Minicompact",
+      "Minivan",
+      "Pickup Truck - Small",
+      "Pickup Truck - Standard",
+      "SUV - Small",
+      "SUV - Standard",
+      "Special Purpose Vehicle",
+      "Station wagon - Mid-size",
+      "Station wagon - Small",
+      "Subcompact",
+      "Two-seater",
+      "Van - Passenger"
+    ],
+    "transmission_type": [
+      "Auto Select-Shift",
+      "Automated Manual",
+      "Automatic",
+      "CVT",
+      "Manual"
+    ]
+  },
+  "efficiency": {
+    "fit_time_ms": 889.9,
+    "inference_ms_per_row": 0.0118,
+    "hardware": "CPU-only lightweight tabular model"
+  },
+  "sklearn_version": "1.6.1",
+  "trained_at_utc": "2026-12-31T10:10:31.293034+00:00",
+  "limitations": [
+    "Training uses the NRCan / CO2 Emissions Canada dataset, which reflects North American test cycles rather than Indian ARAI / MIDC drive cycles.",
+    "Spec-only ML applies to 4W ICE/CNG/Hybrid tailpipe CO2; EVs use CEA v22.0 FY 2025\u201326 national grid intensity (675 gCO2/kWh) and transparent charging/T&D formulas.",
+    "2W, 3W, and LCV (<3.5T) vehicles route to India GHG Program (2015) reference factors (factor_lookup mode), outside the 4W ML model domain.",
+    "India's CEA baseline covers busbar generation and excludes upstream coal mining and rail-freight WTT emissions \u2014 creating an upstream-boundary asymmetry vs. fuel WTT.",
+    "Real-world traffic uplift, fuel prices, AT&C/T&D loss, and battery manufacturing debt are editable assumptions, not audited telematics measurements.",
+    "Slice errors are typically higher for minority fuels, pickups, and rare trims."
+  ]
+}

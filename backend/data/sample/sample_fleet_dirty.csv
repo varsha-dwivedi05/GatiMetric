@@ -1,0 +1,21 @@
+vehicle_id,make,model,vehicle_class,fuel_type,engine_size,cylinders,transmission,fuel_consumption,kwh_per_100km,reported_co2_g_per_km,annual_km
+FLT-001,Maruti,Dzire Tour S,Compact,Petrol,1.2,4,M5,5.8,,134,42000
+FLT-002,Maruti,Dzire Tour S CNG,Compact,CNG,1.2,4,M5,4.0,,108,48000
+FLT-003,Toyota,Innova Crysta,Van - Passenger,Diesel,2.4,4,M5,8.5,,228,55000
+FLT-004,Toyota,Innova Crysta,Van - Passenger,Diesel,2.4,4,A6,,,,60000
+FLT-005,Hyundai,Creta,SUV - Small,Petrol,1.5,4,A6,,,,32000
+FLT-006,Hyundai,Creta Diesel,SUV - Small,Diesel,1.5,4,M6,5.9,,158,38000
+FLT-007,Tata,Nexon EV,SUV - Small,Electric,0.0,0,AV,,14.5,,45000
+FLT-008,Tata,Tigor EV,Compact,Electric,0.0,0,AV,,13.0,,50000
+FLT-009,Mahindra,Scorpio-N,SUV - Standard,Diesel,2.2,4,A6,9.2,,247,52000
+FLT-010,Mahindra,XUV700 Petrol,SUV - Standard,Petrol,2.0,4,A6,10.1,,233,36000
+FLT-011,Honda,City,Mid-size,Petrol,1.5,4,AV,6.4,,148,28000
+FLT-012,Toyota,Hyryder Hybrid,SUV - Small,Hybrid,1.5,3,AV,4.4,,102,44000
+FLT-013,Kia,Carens,Van - Passenger,Petrol,1.5,4,M6,7.5,,310,41000
+FLT-014,Force,Traveller,Van - Passenger,Diesel,2.6,4,M5,11.8,,,65000
+FLT-015,Maruti,Ertiga CNG,Van - Passenger,CNG,1.5,4,M5,4.6,,124,54000
+FLT-016,MG,ZS EV,SUV - Small,Electric,0.0,0,AV,,15.2,,40000
+FLT-017,Skoda,Slavia,Mid-size,Petrol,1.5,4,AM7,,,,26000
+FLT-018,Jeep,Compass,SUV - Small,Diesel,2.0,4,A9,8.1,,217,34000
+FLT-019,Maruti,WagonR,Compact,Petrol,1.0,3,AM5,5.1,,118,39000
+FLT-020,Tata,Safari,SUV - Standard,Diesel,2.0,4,A6,,,,47000

@@ -1,0 +1,1001 @@
+engine_size,cylinders,gear_count,displacement_per_cylinder,fuel_type,vehicle_class,transmission_type,vehicle_size_tier
+6.2,8,10.0,0.775,Premium Petrol,SUV - Standard,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+3.7,6,7.0,0.6166666666666667,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,9.0,0.5,Premium Petrol,Mid-size,Automatic,Mid
+2.7,6,6.0,0.45,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+2.0,4,8.0,0.5,E85,Special Purpose Vehicle,Auto Select-Shift,Large
+3.0,6,8.0,0.5,Diesel,Pickup Truck - Standard,Automatic,Large
+3.6,6,6.0,0.6,Petrol,Subcompact,Manual,Small
+2.5,4,6.0,0.625,Petrol,Mid-size,CVT,Mid
+4.0,8,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+4.4,8,8.0,0.55,Premium Petrol,Compact,Auto Select-Shift,Small
+5.3,8,10.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+3.0,6,6.0,0.5,Premium Petrol,Compact,Manual,Small
+3.5,6,8.0,0.5833333333333334,Petrol,Mid-size,Auto Select-Shift,Mid
+3.6,6,8.0,0.6,Petrol,Pickup Truck - Standard,Automatic,Large
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+4.0,8,9.0,0.5,Premium Petrol,Compact,Automatic,Small
+5.3,8,10.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+6.7,12,8.0,0.5583333333333333,Premium Petrol,Full-size,Auto Select-Shift,Large
+3.0,6,6.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+6.7,12,8.0,0.5583333333333333,Premium Petrol,Station wagon - Mid-size,Auto Select-Shift,Mid
+1.6,4,7.0,0.4,Petrol,Full-size,Automated Manual,Large
+2.5,4,6.0,0.625,Petrol,SUV - Small,CVT,Mid
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+2.0,4,8.0,0.5,Premium Petrol,Station wagon - Small,Auto Select-Shift,Small
+4.6,8,8.0,0.575,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.5,4,8.0,0.625,Premium Petrol,Full-size,Auto Select-Shift,Large
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+4.4,8,7.0,0.55,Premium Petrol,Compact,Automated Manual,Small
+3.5,6,6.0,0.5833333333333334,Petrol,Pickup Truck - Standard,Automatic,Large
+2.0,4,6.0,0.5,Petrol,Compact,Manual,Small
+3.0,6,6.0,0.5,Premium Petrol,Compact,Manual,Small
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Manual,Small
+5.7,8,8.0,0.7125,Petrol,Pickup Truck - Standard,Automatic,Large
+3.5,6,9.0,0.5833333333333334,Petrol,SUV - Small,Auto Select-Shift,Mid
+1.4,4,6.0,0.35,Petrol,Mid-size,Auto Select-Shift,Mid
+1.6,4,6.0,0.4,Petrol,Compact,Auto Select-Shift,Small
+2.0,4,6.0,0.5,Petrol,Mid-size,Auto Select-Shift,Mid
+5.2,10,7.0,0.52,Premium Petrol,Two-seater,Automated Manual,Small
+2.0,4,6.0,0.5,Petrol,Mid-size,Auto Select-Shift,Mid
+6.0,12,7.0,0.5,Premium Petrol,Full-size,Automatic,Large
+2.0,4,10.0,0.5,Petrol,Compact,CVT,Small
+2.0,4,7.0,0.5,Premium Petrol,Mid-size,Automated Manual,Mid
+3.6,6,8.0,0.6,Premium Petrol,SUV - Standard,Automatic,Large
+2.4,4,9.0,0.6,E85,SUV - Small,Automatic,Mid
+3.6,6,8.0,0.6,Petrol,Compact,Auto Select-Shift,Small
+3.6,6,5.0,0.6,Petrol,SUV - Small,Automatic,Mid
+1.8,4,7.0,0.45,Petrol,Station wagon - Small,CVT,Small
+2.0,4,6.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+3.0,6,9.0,0.5,Premium Petrol,Station wagon - Mid-size,Automatic,Mid
+2.4,4,8.0,0.6,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+1.8,4,0.0,0.45,Petrol,Mid-size,CVT,Mid
+5.3,8,10.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+2.0,4,1.0,0.5,Petrol,SUV - Small,CVT,Mid
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Petrol,Full-size,Manual,Large
+1.5,4,6.0,0.375,Premium Petrol,Mid-size,Manual,Mid
+1.6,4,6.0,0.4,Petrol,Compact,Manual,Small
+3.0,6,8.0,0.5,Diesel,Pickup Truck - Standard,Automatic,Large
+2.5,4,6.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+5.7,8,8.0,0.7125,Petrol,Pickup Truck - Standard,Automatic,Large
+6.2,8,10.0,0.775,Premium Petrol,Pickup Truck - Standard,Automatic,Large
+3.5,6,9.0,0.5833333333333334,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Premium Petrol,Station wagon - Mid-size,Auto Select-Shift,Mid
+5.0,8,10.0,0.625,Petrol,Subcompact,Auto Select-Shift,Small
+2.0,4,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,7.0,0.5,Diesel,SUV - Standard,Auto Select-Shift,Large
+1.6,4,7.0,0.4,Petrol,Full-size,Automated Manual,Large
+3.6,6,6.0,0.6,Petrol,SUV - Small,CVT,Mid
+3.0,6,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.6,6,8.0,0.6,Petrol,Full-size,Auto Select-Shift,Large
+2.7,6,10.0,0.45,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.0,6,6.0,0.5,Premium Petrol,Compact,Manual,Small
+4.3,6,6.0,0.7166666666666667,Petrol,Pickup Truck - Standard,Automatic,Large
+2.9,6,8.0,0.48333333333333334,Premium Petrol,SUV - Small,Automatic,Mid
+3.0,6,10.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.5,6,6.0,0.5833333333333334,Petrol,Pickup Truck - Small,Manual,Large
+4.3,6,6.0,0.7166666666666667,Petrol,Pickup Truck - Standard,Automatic,Large
+2.5,4,6.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.5,4,8.0,0.625,Petrol,Full-size,Auto Select-Shift,Large
+5.3,8,10.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+3.0,6,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+2.5,4,6.0,0.625,Petrol,Mid-size,CVT,Mid
+2.0,4,6.0,0.5,Petrol,Subcompact,Automated Manual,Small
+3.6,6,5.0,0.6,Petrol,Full-size,Automatic,Large
+1.5,4,6.0,0.375,Petrol,Compact,Manual,Small
+3.5,6,8.0,0.5833333333333334,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.6,6,8.0,0.6,Petrol,Full-size,Automatic,Large
+2.0,4,6.0,0.5,Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Mid-size,Manual,Mid
+2.0,4,6.0,0.5,Petrol,SUV - Small,Manual,Mid
+2.5,5,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+2.3,4,10.0,0.575,Petrol,Subcompact,Auto Select-Shift,Small
+2.0,4,6.0,0.5,Petrol,Full-size,Manual,Large
+2.0,4,6.0,0.5,Petrol,SUV - Small,CVT,Mid
+2.4,4,6.0,0.6,Petrol,SUV - Small,Auto Select-Shift,Mid
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.6,6,8.0,0.6,Petrol,Pickup Truck - Standard,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,Full-size,Automated Manual,Large
+1.6,4,6.0,0.4,Petrol,Full-size,Manual,Large
+2.4,4,6.0,0.6,Petrol,SUV - Small,CVT,Mid
+2.0,4,7.0,0.5,Petrol,Compact,Automated Manual,Small
+2.0,4,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+3.6,6,6.0,0.6,Petrol,SUV - Small,Automatic,Mid
+2.0,4,9.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+6.0,12,8.0,0.5,Premium Petrol,Minicompact,Automatic,Small
+2.5,4,0.0,0.625,Petrol,SUV - Small,CVT,Mid
+2.5,4,6.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+1.4,4,0.0,0.35,Petrol,Subcompact,CVT,Small
+2.0,4,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+3.0,6,8.0,0.5,Diesel,Pickup Truck - Standard,Automatic,Large
+5.2,10,7.0,0.52,Premium Petrol,Two-seater,Automated Manual,Small
+2.0,4,6.0,0.5,Diesel,Compact,Automated Manual,Small
+3.0,6,10.0,0.5,Diesel,Pickup Truck - Standard,Automatic,Large
+5.3,8,6.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+3.6,6,8.0,0.6,Petrol,Full-size,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.3,6,8.0,0.5499999999999999,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.5,6,8.0,0.5833333333333334,Petrol,Mid-size,Auto Select-Shift,Mid
+2.5,4,5.0,0.625,Petrol,Pickup Truck - Small,Automatic,Large
+2.0,4,6.0,0.5,Premium Petrol,Minicompact,Manual,Small
+5.7,8,6.0,0.7125,Petrol,Pickup Truck - Standard,Automatic,Large
+2.0,4,6.0,0.5,Petrol,Compact,Automated Manual,Small
+2.7,4,10.0,0.675,Premium Petrol,Compact,Auto Select-Shift,Small
+4.3,6,6.0,0.7166666666666667,Petrol,Pickup Truck - Standard,Automatic,Large
+4.7,8,7.0,0.5875,Premium Petrol,SUV - Standard,Automatic,Large
+1.2,3,0.0,0.39999999999999997,Petrol,SUV - Small,CVT,Mid
+3.6,6,6.0,0.6,Petrol,SUV - Standard,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.5,6,9.0,0.5833333333333334,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Compact,Automated Manual,Small
+2.5,4,6.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+4.4,8,7.0,0.55,Premium Petrol,Compact,Automated Manual,Small
+3.0,6,9.0,0.5,Premium Petrol,SUV - Standard,Automatic,Large
+2.5,4,6.0,0.625,Petrol,Mid-size,Auto Select-Shift,Mid
+1.4,4,6.0,0.35,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Compact,Automated Manual,Small
+2.5,4,6.0,0.625,Petrol,Mid-size,CVT,Mid
+3.5,6,6.0,0.5833333333333334,Petrol,Mid-size,Automatic,Mid
+2.0,4,6.0,0.5,Premium Petrol,Minicompact,Manual,Small
+6.2,8,10.0,0.775,Premium Petrol,SUV - Standard,Automatic,Large
+2.4,4,6.0,0.6,Petrol,SUV - Small,CVT,Mid
+2.9,6,7.0,0.48333333333333334,Premium Petrol,SUV - Small,Automated Manual,Mid
+3.3,6,8.0,0.5499999999999999,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,9.0,0.5,Premium Petrol,SUV - Small,Automatic,Mid
+6.2,8,10.0,0.775,Premium Petrol,SUV - Standard,Automatic,Large
+2.0,4,6.0,0.5,Premium Petrol,Mid-size,Manual,Mid
+2.0,4,8.0,0.5,Premium Petrol,Station wagon - Small,Auto Select-Shift,Small
+2.0,4,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+1.2,4,0.0,0.3,Petrol,Subcompact,CVT,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+5.3,8,6.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+1.6,4,6.0,0.4,Petrol,Station wagon - Small,Auto Select-Shift,Small
+3.0,6,6.0,0.5,Premium Petrol,Subcompact,Manual,Small
+3.0,6,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+3.7,6,8.0,0.6166666666666667,Premium Petrol,Minicompact,Automated Manual,Small
+6.7,12,8.0,0.5583333333333333,Premium Petrol,Station wagon - Mid-size,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Petrol,Compact,Auto Select-Shift,Small
+2.0,4,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+5.0,8,8.0,0.625,Premium Petrol,Two-seater,Auto Select-Shift,Small
+5.3,8,8.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+6.2,8,10.0,0.775,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+1.6,4,6.0,0.4,Petrol,Full-size,Automated Manual,Large
+4.0,8,8.0,0.5,Premium Petrol,Full-size,Auto Select-Shift,Large
+2.9,6,8.0,0.48333333333333334,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.6,6,6.0,0.6,Petrol,Subcompact,Manual,Small
+1.8,4,7.0,0.45,Petrol,Station wagon - Small,CVT,Small
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+5.0,8,10.0,0.625,Premium Petrol,Minicompact,Auto Select-Shift,Small
+1.6,4,6.0,0.4,Petrol,Compact,Automated Manual,Small
+3.0,6,8.0,0.5,Premium Petrol,Full-size,Auto Select-Shift,Large
+3.0,6,6.0,0.5,Premium Petrol,Compact,Manual,Small
+3.5,6,6.0,0.5833333333333334,Petrol,SUV - Small,Automatic,Mid
+3.5,6,10.0,0.5833333333333334,Petrol,SUV - Standard,Auto Select-Shift,Large
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+3.6,6,8.0,0.6,Petrol,Mid-size,Auto Select-Shift,Mid
+1.8,4,0.0,0.45,Petrol,Compact,CVT,Small
+3.0,6,9.0,0.5,Premium Petrol,SUV - Standard,Automatic,Large
+2.0,4,9.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Diesel,Compact,Automated Manual,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.3,4,10.0,0.575,Petrol,Subcompact,Auto Select-Shift,Small
+3.8,6,7.0,0.6333333333333333,Premium Petrol,Minicompact,Automated Manual,Small
+3.6,6,8.0,0.6,Petrol,Compact,Auto Select-Shift,Small
+3.5,6,6.0,0.5833333333333334,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+3.5,6,7.0,0.5833333333333334,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Subcompact,Manual,Small
+3.0,6,10.0,0.5,Diesel,SUV - Standard,Automatic,Large
+3.4,6,6.0,0.5666666666666667,Premium Petrol,Two-seater,Manual,Small
+2.0,4,6.0,0.5,Petrol,Subcompact,Automated Manual,Small
+3.6,6,6.0,0.6,Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Diesel,SUV - Small,Auto Select-Shift,Mid
+2.7,6,10.0,0.45,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+1.3,3,0.0,0.43333333333333335,Petrol,SUV - Small,CVT,Mid
+6.6,12,8.0,0.5499999999999999,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Petrol,Compact,Manual,Small
+4.0,8,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.3,4,6.0,0.575,Petrol,Subcompact,Manual,Small
+3.5,6,10.0,0.5833333333333334,Petrol,SUV - Standard,Auto Select-Shift,Large
+1.5,3,6.0,0.5,Premium Petrol,Mid-size,Manual,Mid
+4.0,8,8.0,0.5,Premium Petrol,Full-size,Automated Manual,Large
+1.4,4,0.0,0.35,Petrol,Subcompact,CVT,Small
+3.6,6,8.0,0.6,Petrol,SUV - Standard,Automatic,Large
+1.5,3,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Petrol,Station wagon - Small,Auto Select-Shift,Small
+1.5,4,0.0,0.375,Petrol,Compact,CVT,Small
+5.2,10,7.0,0.52,Premium Petrol,Two-seater,Automated Manual,Small
+3.4,6,7.0,0.5666666666666667,Premium Petrol,Minicompact,Manual,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Automated Manual,Mid
+2.0,4,7.0,0.5,Premium Petrol,Minicompact,Automated Manual,Small
+2.5,4,6.0,0.625,Petrol,Pickup Truck - Small,Automatic,Large
+1.5,4,6.0,0.375,Petrol,Compact,Manual,Small
+2.0,4,8.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.3,6,8.0,0.5499999999999999,Premium Petrol,Compact,Auto Select-Shift,Small
+3.5,6,0.0,0.5833333333333334,Petrol,Minivan,CVT,Large
+2.0,4,6.0,0.5,Petrol,Compact,Manual,Small
+3.0,6,8.0,0.5,Premium Petrol,Minicompact,Automated Manual,Small
+3.0,6,10.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.5,4,8.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.0,6,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+2.3,4,6.0,0.575,Petrol,Subcompact,Manual,Small
+3.5,6,8.0,0.5833333333333334,Petrol,Mid-size,Auto Select-Shift,Mid
+2.5,4,6.0,0.625,Petrol,Mid-size,Manual,Mid
+3.0,6,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+1.4,4,6.0,0.35,Petrol,SUV - Small,Auto Select-Shift,Mid
+5.6,8,7.0,0.7,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+1.8,4,0.0,0.45,Petrol,Compact,CVT,Small
+5.3,8,6.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+3.0,6,8.0,0.5,Diesel,SUV - Standard,Auto Select-Shift,Large
+2.5,4,6.0,0.625,Petrol,Special Purpose Vehicle,Auto Select-Shift,Large
+2.0,4,9.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+5.7,8,5.0,0.7125,Petrol,Full-size,Automatic,Large
+2.5,4,6.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+1.2,3,0.0,0.39999999999999997,Petrol,Compact,CVT,Small
+3.5,6,9.0,0.5833333333333334,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+4.0,8,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+4.4,8,8.0,0.55,Premium Petrol,Subcompact,Auto Select-Shift,Small
+3.6,6,6.0,0.6,Petrol,SUV - Standard,Automatic,Large
+2.5,4,6.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,7.0,0.5,Premium Petrol,Two-seater,Automated Manual,Small
+3.0,6,10.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.7,4,8.0,0.675,Petrol,Pickup Truck - Standard,Automatic,Large
+5.3,8,6.0,0.6625,E85,SUV - Standard,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.5,4,0.0,0.625,Petrol,SUV - Small,CVT,Mid
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Manual,Small
+2.0,4,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+4.4,8,7.0,0.55,Premium Petrol,Subcompact,Automated Manual,Small
+3.6,6,6.0,0.6,E85,SUV - Small,Automatic,Mid
+2.4,4,6.0,0.6,Petrol,Full-size,Auto Select-Shift,Large
+1.4,4,5.0,0.35,Petrol,Subcompact,Manual,Small
+1.8,4,6.0,0.45,Petrol,Station wagon - Small,Auto Select-Shift,Small
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Manual,Small
+3.6,6,6.0,0.6,Petrol,SUV - Small,Manual,Mid
+3.0,6,8.0,0.5,Premium Petrol,Full-size,Auto Select-Shift,Large
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+4.0,6,5.0,0.6666666666666666,Petrol,SUV - Standard,Auto Select-Shift,Large
+1.8,4,5.0,0.45,Petrol,Station wagon - Small,Manual,Small
+1.5,4,8.0,0.375,Petrol,SUV - Small,CVT,Mid
+4.0,8,9.0,0.5,Premium Petrol,Subcompact,Automatic,Small
+1.4,4,6.0,0.35,Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Premium Petrol,Full-size,Automated Manual,Large
+3.5,6,10.0,0.5833333333333334,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.5,6,8.0,0.5833333333333334,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.6,6,6.0,0.6,Petrol,Mid-size,CVT,Mid
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Manual,Small
+2.0,4,6.0,0.5,Petrol,SUV - Small,CVT,Mid
+3.0,6,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Premium Petrol,Full-size,Automatic,Large
+5.3,8,6.0,0.6625,E85,SUV - Standard,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.4,4,6.0,0.6,Petrol,SUV - Small,Automatic,Mid
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+3.6,6,8.0,0.6,Petrol,Pickup Truck - Standard,Automatic,Large
+3.6,6,8.0,0.6,Petrol,Compact,Auto Select-Shift,Small
+2.0,4,6.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+4.0,8,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.3,6,6.0,0.5499999999999999,E85,Pickup Truck - Standard,Auto Select-Shift,Large
+2.0,4,7.0,0.5,Petrol,Station wagon - Small,CVT,Small
+3.6,6,9.0,0.6,Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Compact,Manual,Small
+3.6,6,8.0,0.6,Petrol,Full-size,Automatic,Large
+2.5,4,8.0,0.625,Petrol,SUV - Small,CVT,Mid
+3.0,6,6.0,0.5,Premium Petrol,Compact,Manual,Small
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.0,4,0.0,0.5,Petrol,Station wagon - Small,CVT,Small
+4.0,8,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.7,4,8.0,0.675,Petrol,Pickup Truck - Standard,Automatic,Large
+2.5,4,5.0,0.625,Petrol,Pickup Truck - Small,Manual,Large
+2.4,4,5.0,0.6,Petrol,SUV - Small,Manual,Mid
+3.5,6,6.0,0.5833333333333334,E85,Pickup Truck - Standard,Automatic,Large
+3.6,6,9.0,0.6,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.5,6,6.0,0.5833333333333334,Petrol,Pickup Truck - Small,Manual,Large
+2.4,4,6.0,0.6,Petrol,Full-size,Auto Select-Shift,Large
+3.0,6,8.0,0.5,Premium Petrol,Minicompact,Automated Manual,Small
+1.5,4,6.0,0.375,Petrol,Compact,Auto Select-Shift,Small
+3.6,6,8.0,0.6,E85,Full-size,Automatic,Large
+3.7,6,7.0,0.6166666666666667,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+5.3,8,6.0,0.6625,E85,SUV - Standard,Automatic,Large
+5.0,8,10.0,0.625,E85,Pickup Truck - Standard,Auto Select-Shift,Large
+2.0,4,9.0,0.5,Premium Petrol,SUV - Standard,Automatic,Large
+3.5,6,6.0,0.5833333333333334,Petrol,Mid-size,Automatic,Mid
+6.7,12,8.0,0.5583333333333333,Premium Petrol,Full-size,Auto Select-Shift,Large
+3.0,6,9.0,0.5,Premium Petrol,Compact,Automatic,Small
+1.5,4,6.0,0.375,Petrol,Mid-size,Auto Select-Shift,Mid
+1.6,4,7.0,0.4,Petrol,SUV - Small,Automated Manual,Mid
+2.0,4,0.0,0.5,Petrol,Full-size,CVT,Large
+2.0,4,6.0,0.5,Petrol,Full-size,Auto Select-Shift,Large
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+5.2,10,7.0,0.52,Premium Petrol,Two-seater,Automated Manual,Small
+6.2,8,10.0,0.775,Premium Petrol,Pickup Truck - Standard,Automatic,Large
+4.4,8,8.0,0.55,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Mid-size,Manual,Mid
+3.0,6,7.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,9.0,0.5,Premium Petrol,SUV - Standard,Automatic,Large
+3.0,6,9.0,0.5,Premium Petrol,SUV - Small,Automatic,Mid
+1.5,4,7.0,0.375,Premium Petrol,Full-size,CVT,Large
+2.0,4,6.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+3.5,6,7.0,0.5833333333333334,Premium Petrol,SUV - Small,CVT,Mid
+4.3,6,6.0,0.7166666666666667,E85,Pickup Truck - Standard,Automatic,Large
+2.0,4,6.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.5,6,7.0,0.5833333333333334,Petrol,Station wagon - Mid-size,CVT,Mid
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.4,6,7.0,0.5666666666666667,Premium Petrol,Two-seater,Automated Manual,Small
+1.6,4,7.0,0.4,Petrol,Mid-size,Automated Manual,Mid
+1.8,4,6.0,0.45,Petrol,Mid-size,Manual,Mid
+3.0,6,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,9.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+4.0,8,8.0,0.5,Premium Petrol,Full-size,Automated Manual,Large
+2.0,4,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,7.0,0.5,Premium Petrol,Station wagon - Small,Automated Manual,Small
+6.0,12,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+6.2,8,10.0,0.775,Premium Petrol,Pickup Truck - Standard,Automatic,Large
+3.6,6,5.0,0.6,Petrol,SUV - Small,Automatic,Mid
+1.0,3,6.0,0.3333333333333333,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.5,4,8.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+1.8,4,6.0,0.45,Petrol,Mid-size,Auto Select-Shift,Mid
+1.6,4,6.0,0.4,Petrol,Station wagon - Small,Automated Manual,Small
+3.6,6,6.0,0.6,CNG,Mid-size,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+5.3,8,6.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+2.0,4,8.0,0.5,Premium Petrol,Full-size,Auto Select-Shift,Large
+3.5,6,6.0,0.5833333333333334,Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.6,6,6.0,0.6,Petrol,SUV - Standard,Automatic,Large
+5.3,8,10.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+2.5,4,6.0,0.625,Petrol,Special Purpose Vehicle,Auto Select-Shift,Large
+3.5,6,8.0,0.5833333333333334,Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Diesel,SUV - Standard,Auto Select-Shift,Large
+3.4,6,6.0,0.5666666666666667,Premium Petrol,Two-seater,Manual,Small
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Automatic,Mid
+3.5,6,10.0,0.5833333333333334,Petrol,SUV - Standard,Auto Select-Shift,Large
+1.5,3,6.0,0.5,Premium Petrol,Minicompact,Manual,Small
+2.0,4,7.0,0.5,Premium Petrol,Station wagon - Small,Automated Manual,Small
+2.0,4,6.0,0.5,Petrol,Compact,Automated Manual,Small
+2.0,4,6.0,0.5,Premium Petrol,Minicompact,Manual,Small
+2.0,4,6.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+5.7,8,6.0,0.7125,Petrol,SUV - Standard,Auto Select-Shift,Large
+3.6,6,10.0,0.6,Petrol,Subcompact,Auto Select-Shift,Small
+3.4,6,7.0,0.5666666666666667,Premium Petrol,Two-seater,Automated Manual,Small
+6.7,12,8.0,0.5583333333333333,Premium Petrol,Station wagon - Mid-size,Auto Select-Shift,Mid
+4.0,8,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.3,4,6.0,0.575,Petrol,Subcompact,Manual,Small
+3.5,6,9.0,0.5833333333333334,Petrol,SUV - Small,Auto Select-Shift,Mid
+5.6,8,7.0,0.7,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+4.0,8,8.0,0.5,Premium Petrol,Minicompact,Automatic,Small
+2.5,4,6.0,0.625,Premium Petrol,Two-seater,Manual,Small
+6.6,12,8.0,0.5499999999999999,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,7.0,0.5,Premium Petrol,Compact,Automated Manual,Small
+2.0,4,7.0,0.5,Premium Petrol,Station wagon - Small,Automated Manual,Small
+4.0,6,5.0,0.6666666666666666,Petrol,Pickup Truck - Small,Automatic,Large
+3.5,6,7.0,0.5833333333333334,Premium Petrol,Mid-size,CVT,Mid
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,CVT,Mid
+5.0,8,10.0,0.625,E85,Pickup Truck - Standard,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+6.6,12,8.0,0.5499999999999999,Premium Petrol,Compact,Auto Select-Shift,Small
+5.7,8,8.0,0.7125,Petrol,Mid-size,Automatic,Mid
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Petrol,Mid-size,Automated Manual,Mid
+3.3,6,6.0,0.5499999999999999,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+4.0,6,6.0,0.6666666666666666,Premium Petrol,Two-seater,Manual,Small
+1.6,4,6.0,0.4,Petrol,SUV - Small,Automated Manual,Mid
+3.0,6,9.0,0.5,Diesel,SUV - Standard,Automatic,Large
+1.5,4,0.0,0.375,Petrol,SUV - Small,CVT,Mid
+2.3,4,7.0,0.575,Petrol,SUV - Small,Manual,Mid
+2.5,4,6.0,0.625,Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+1.3,3,0.0,0.43333333333333335,Petrol,SUV - Small,CVT,Mid
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,CVT,Mid
+2.5,4,6.0,0.625,Petrol,Pickup Truck - Small,Automatic,Large
+2.0,4,7.0,0.5,Premium Petrol,Two-seater,Automated Manual,Small
+1.0,3,6.0,0.3333333333333333,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Premium Petrol,Minicompact,Automated Manual,Small
+2.0,4,9.0,0.5,Premium Petrol,Two-seater,Automatic,Small
+1.5,4,6.0,0.375,Petrol,SUV - Small,Automatic,Mid
+6.6,12,8.0,0.5499999999999999,Premium Petrol,Full-size,Auto Select-Shift,Large
+3.0,6,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.5,6,10.0,0.5833333333333334,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+1.2,3,0.0,0.39999999999999997,Petrol,Compact,CVT,Small
+3.0,6,8.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+4.7,8,9.0,0.5875,Premium Petrol,Compact,Automatic,Small
+3.0,6,9.0,0.5,Premium Petrol,Station wagon - Mid-size,Automatic,Mid
+1.6,4,6.0,0.4,Petrol,Compact,Manual,Small
+5.5,8,7.0,0.6875,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+5.0,8,8.0,0.625,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+5.0,8,8.0,0.625,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.0,6,10.0,0.5,Diesel,Pickup Truck - Standard,Automatic,Large
+2.3,4,10.0,0.575,Petrol,SUV - Standard,Automatic,Large
+3.0,6,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+2.5,4,6.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+4.7,8,9.0,0.5875,Premium Petrol,Full-size,Automatic,Large
+2.7,4,5.0,0.675,Petrol,Pickup Truck - Small,Manual,Large
+2.0,4,5.0,0.5,Petrol,SUV - Small,Manual,Mid
+3.3,6,10.0,0.5499999999999999,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+3.0,6,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+3.7,6,6.0,0.6166666666666667,Petrol,Subcompact,Auto Select-Shift,Small
+5.7,8,8.0,0.7125,Petrol,SUV - Standard,Automatic,Large
+5.0,8,6.0,0.625,Premium Petrol,Minicompact,Auto Select-Shift,Small
+4.7,8,7.0,0.5875,Premium Petrol,Subcompact,Auto Select-Shift,Small
+3.6,6,8.0,0.6,Petrol,Mid-size,Automatic,Mid
+2.0,4,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+4.0,8,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+1.8,4,0.0,0.45,Petrol,Compact,CVT,Small
+3.4,6,7.0,0.5666666666666667,Premium Petrol,Minicompact,Manual,Small
+1.8,4,5.0,0.45,Petrol,Mid-size,Manual,Mid
+2.0,4,8.0,0.5,Premium Petrol,Minicompact,Auto Select-Shift,Small
+4.4,8,8.0,0.55,Premium Petrol,Full-size,Auto Select-Shift,Large
+3.0,6,8.0,0.5,Diesel,Pickup Truck - Standard,Automatic,Large
+2.5,4,0.0,0.625,Petrol,Mid-size,CVT,Mid
+2.0,4,6.0,0.5,Petrol,Compact,Manual,Small
+1.6,4,7.0,0.4,Premium Petrol,Station wagon - Small,CVT,Small
+3.0,6,8.0,0.5,Premium Petrol,Full-size,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Petrol,Mid-size,Manual,Mid
+3.0,6,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.5,4,8.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+6.0,12,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+1.5,3,6.0,0.5,Premium Petrol,Minicompact,Manual,Small
+2.0,4,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+3.5,6,6.0,0.5833333333333334,Petrol,Full-size,Auto Select-Shift,Large
+3.0,6,6.0,0.5,Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+2.0,4,6.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Minicompact,Auto Select-Shift,Small
+4.0,8,9.0,0.5,Premium Petrol,Station wagon - Mid-size,Automatic,Mid
+2.0,4,6.0,0.5,Premium Petrol,Compact,Manual,Small
+5.3,8,8.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+2.0,4,5.0,0.5,E85,Compact,Manual,Small
+3.6,6,8.0,0.6,Petrol,Full-size,Automatic,Large
+4.4,8,8.0,0.55,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+4.0,8,9.0,0.5,Premium Petrol,SUV - Standard,Automatic,Large
+2.0,4,6.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+5.3,8,10.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+3.4,6,10.0,0.5666666666666667,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+4.3,6,6.0,0.7166666666666667,E85,Pickup Truck - Standard,Automatic,Large
+3.5,6,10.0,0.5833333333333334,Premium Petrol,Mid-size,CVT,Mid
+1.6,4,6.0,0.4,Petrol,Compact,Manual,Small
+4.0,8,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.5,6,9.0,0.5833333333333334,Petrol,SUV - Small,Auto Select-Shift,Mid
+4.0,8,8.0,0.5,Premium Petrol,Minicompact,Automatic,Small
+3.8,6,8.0,0.6333333333333333,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+6.5,12,7.0,0.5416666666666666,Premium Petrol,Two-seater,Automated Manual,Small
+1.3,4,9.0,0.325,Petrol,SUV - Small,Automatic,Mid
+3.5,6,10.0,0.5833333333333334,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+3.3,6,6.0,0.5499999999999999,Petrol,Minivan,Auto Select-Shift,Large
+1.5,4,6.0,0.375,Petrol,Mid-size,Auto Select-Shift,Mid
+5.7,8,6.0,0.7125,Petrol,Pickup Truck - Standard,Automatic,Large
+3.7,6,7.0,0.6166666666666667,Premium Petrol,Two-seater,Auto Select-Shift,Small
+5.0,8,8.0,0.625,Premium Petrol,Two-seater,Auto Select-Shift,Small
+1.5,4,6.0,0.375,Petrol,SUV - Small,Automatic,Mid
+3.5,6,8.0,0.5833333333333334,Petrol,Minivan,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Premium Petrol,Compact,Manual,Small
+6.5,12,7.0,0.5416666666666666,Premium Petrol,Two-seater,Automated Manual,Small
+2.0,4,8.0,0.5,Premium Petrol,Station wagon - Small,Auto Select-Shift,Small
+5.0,8,8.0,0.625,Premium Petrol,Two-seater,Auto Select-Shift,Small
+1.6,4,7.0,0.4,Petrol,Full-size,Automated Manual,Large
+3.5,6,6.0,0.5833333333333334,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.0,4,8.0,0.5,Diesel,Compact,Auto Select-Shift,Small
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+4.7,8,7.0,0.5875,Premium Petrol,Compact,Auto Select-Shift,Small
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Manual,Small
+5.0,8,6.0,0.625,E85,Pickup Truck - Standard,Auto Select-Shift,Large
+3.5,6,9.0,0.5833333333333334,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Petrol,Station wagon - Small,Manual,Small
+4.4,8,8.0,0.55,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.0,4,6.0,0.5,Premium Petrol,Compact,Manual,Small
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+2.4,4,6.0,0.6,Petrol,SUV - Small,Automatic,Mid
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+6.2,8,8.0,0.775,Premium Petrol,Full-size,Automatic,Large
+4.0,6,5.0,0.6666666666666666,Petrol,SUV - Standard,Auto Select-Shift,Large
+6.2,8,10.0,0.775,Premium Petrol,SUV - Standard,Automatic,Large
+3.6,6,6.0,0.6,Petrol,Full-size,Auto Select-Shift,Large
+2.7,4,8.0,0.675,Petrol,Pickup Truck - Standard,Automatic,Large
+2.0,4,7.0,0.5,Premium Petrol,Compact,Automated Manual,Small
+5.0,8,8.0,0.625,Premium Petrol,Full-size,Auto Select-Shift,Large
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+5.0,8,8.0,0.625,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.5,6,6.0,0.5833333333333334,Petrol,Pickup Truck - Small,Auto Select-Shift,Large
+2.0,4,8.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+3.0,6,9.0,0.5,Premium Petrol,SUV - Standard,Automatic,Large
+6.0,12,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+5.3,8,6.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.5,6,6.0,0.5833333333333334,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+2.4,4,6.0,0.6,Petrol,SUV - Small,CVT,Mid
+4.4,8,8.0,0.55,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+5.2,12,8.0,0.43333333333333335,Premium Petrol,Minicompact,Automatic,Small
+3.6,6,6.0,0.6,Petrol,SUV - Standard,Automatic,Large
+2.3,4,10.0,0.575,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+1.6,4,6.0,0.4,Petrol,Compact,Auto Select-Shift,Small
+1.5,3,8.0,0.5,Petrol,SUV - Small,CVT,Mid
+6.2,8,6.0,0.775,Premium Petrol,SUV - Standard,Automatic,Large
+3.6,6,8.0,0.6,Petrol,SUV - Standard,Automatic,Large
+5.3,8,10.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+1.5,4,6.0,0.375,Petrol,Compact,Manual,Small
+1.6,4,6.0,0.4,Petrol,Station wagon - Small,Automated Manual,Small
+3.0,6,8.0,0.5,Diesel,Pickup Truck - Standard,Automatic,Large
+5.7,8,6.0,0.7125,Petrol,Pickup Truck - Standard,Automatic,Large
+2.5,4,6.0,0.625,Petrol,Special Purpose Vehicle,Auto Select-Shift,Large
+2.3,4,10.0,0.575,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.4,6,10.0,0.5666666666666667,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.7,4,8.0,0.675,Petrol,Pickup Truck - Small,Automatic,Large
+2.0,4,6.0,0.5,Petrol,Mid-size,Manual,Mid
+6.4,8,8.0,0.8,Premium Petrol,Mid-size,Automatic,Mid
+3.4,6,7.0,0.5666666666666667,Premium Petrol,Minicompact,Manual,Small
+5.3,8,8.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+3.0,6,6.0,0.5,Premium Petrol,Subcompact,Manual,Small
+1.6,4,6.0,0.4,Petrol,Compact,Auto Select-Shift,Small
+3.0,6,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+1.4,4,6.0,0.35,Petrol,Mid-size,Manual,Mid
+1.6,4,6.0,0.4,Petrol,Mid-size,Manual,Mid
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Automated Manual,Small
+2.0,4,6.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+5.3,8,10.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+4.0,6,7.0,0.6666666666666666,Premium Petrol,Two-seater,Automated Manual,Small
+2.0,4,0.0,0.5,Petrol,Mid-size,CVT,Mid
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.4,6,6.0,0.5666666666666667,Premium Petrol,Two-seater,Manual,Small
+3.7,6,6.0,0.6166666666666667,Premium Petrol,Two-seater,Manual,Small
+4.0,6,6.0,0.6666666666666666,Premium Petrol,Two-seater,Manual,Small
+2.0,4,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.5,4,6.0,0.625,Petrol,Full-size,Auto Select-Shift,Large
+2.5,4,8.0,0.625,Petrol,Mid-size,Auto Select-Shift,Mid
+2.5,4,6.0,0.625,Petrol,Compact,Auto Select-Shift,Small
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+3.5,6,8.0,0.5833333333333334,Premium Petrol,Mid-size,CVT,Mid
+1.6,4,6.0,0.4,Petrol,Compact,Manual,Small
+2.0,4,10.0,0.5,Petrol,Compact,CVT,Small
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+2.9,6,8.0,0.48333333333333334,Premium Petrol,Full-size,Automated Manual,Large
+2.4,4,6.0,0.6,Petrol,SUV - Small,Auto Select-Shift,Mid
+1.8,4,6.0,0.45,Petrol,Station wagon - Small,Manual,Small
+3.0,6,10.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+1.5,4,0.0,0.375,Petrol,SUV - Small,CVT,Mid
+2.7,4,8.0,0.675,Petrol,Pickup Truck - Small,Automatic,Large
+2.7,4,8.0,0.675,Petrol,Pickup Truck - Standard,Automatic,Large
+3.6,6,8.0,0.6,Petrol,Pickup Truck - Standard,Automatic,Large
+5.3,8,10.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+3.5,6,9.0,0.5833333333333334,Premium Petrol,Two-seater,Automated Manual,Small
+2.4,4,8.0,0.6,Petrol,SUV - Small,Auto Select-Shift,Mid
+4.0,8,8.0,0.5,Premium Petrol,Full-size,Automated Manual,Large
+2.0,4,7.0,0.5,Premium Petrol,Two-seater,Automated Manual,Small
+2.0,4,6.0,0.5,Petrol,SUV - Small,CVT,Mid
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+1.8,4,6.0,0.45,Petrol,Mid-size,Manual,Mid
+2.0,4,8.0,0.5,Petrol,SUV - Small,Automatic,Mid
+3.5,6,8.0,0.5833333333333334,Premium Petrol,Compact,Auto Select-Shift,Small
+3.5,6,7.0,0.5833333333333334,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,7.0,0.5,Petrol,Mid-size,CVT,Mid
+2.0,4,8.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+5.3,8,6.0,0.6625,E85,SUV - Standard,Automatic,Large
+1.3,4,9.0,0.325,Petrol,SUV - Small,Automatic,Mid
+4.7,6,7.0,0.7833333333333333,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+1.6,4,6.0,0.4,Petrol,Station wagon - Small,Manual,Small
+3.0,6,7.0,0.5,Premium Petrol,Full-size,Automated Manual,Large
+2.0,4,7.0,0.5,Premium Petrol,SUV - Small,Automated Manual,Mid
+3.5,6,9.0,0.5833333333333334,Premium Petrol,Compact,Auto Select-Shift,Small
+2.4,4,6.0,0.6,Petrol,SUV - Small,CVT,Mid
+5.7,8,6.0,0.7125,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Petrol,SUV - Small,Manual,Mid
+1.4,4,6.0,0.35,Petrol,Compact,Auto Select-Shift,Small
+5.5,8,7.0,0.6875,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+5.7,8,8.0,0.7125,Petrol,Full-size,Automatic,Large
+5.3,8,10.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+1.5,4,0.0,0.375,Petrol,SUV - Small,CVT,Mid
+2.5,4,0.0,0.625,Petrol,SUV - Standard,CVT,Large
+3.6,6,6.0,0.6,Premium Petrol,Full-size,Auto Select-Shift,Large
+2.9,6,8.0,0.48333333333333334,Premium Petrol,Subcompact,Auto Select-Shift,Small
+4.4,8,6.0,0.55,Premium Petrol,Compact,Manual,Small
+3.6,6,7.0,0.6,Premium Petrol,Full-size,Automated Manual,Large
+5.3,8,8.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+3.5,6,10.0,0.5833333333333334,Petrol,Van - Passenger,Auto Select-Shift,Large
+2.9,6,8.0,0.48333333333333334,Premium Petrol,Full-size,Automated Manual,Large
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,6.0,0.5,E85,Compact,Automated Manual,Small
+3.6,6,6.0,0.6,E85,Minivan,Automatic,Large
+2.0,4,6.0,0.5,Petrol,Mid-size,Manual,Mid
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,7.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+6.2,8,8.0,0.775,Premium Petrol,Full-size,Automatic,Large
+1.4,4,5.0,0.35,Petrol,Compact,Manual,Small
+1.2,3,6.0,0.39999999999999997,Petrol,Station wagon - Small,Automatic,Small
+2.5,4,0.0,0.625,Petrol,Mid-size,CVT,Mid
+3.0,6,7.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+6.6,12,8.0,0.5499999999999999,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+6.2,8,10.0,0.775,Premium Petrol,Pickup Truck - Standard,Automatic,Large
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+3.5,6,8.0,0.5833333333333334,Petrol,Minivan,Auto Select-Shift,Large
+2.0,4,10.0,0.5,Petrol,Compact,CVT,Small
+1.5,3,8.0,0.5,Petrol,SUV - Small,Automatic,Mid
+2.0,4,8.0,0.5,Petrol,Station wagon - Small,Auto Select-Shift,Small
+3.0,6,8.0,0.5,Diesel,SUV - Standard,Auto Select-Shift,Large
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Manual,Small
+5.2,10,7.0,0.52,Premium Petrol,Two-seater,Automated Manual,Small
+6.2,8,6.0,0.775,Premium Petrol,Compact,Manual,Small
+2.0,4,10.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Diesel,SUV - Small,Automatic,Mid
+4.4,8,8.0,0.55,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.0,4,6.0,0.5,Premium Petrol,Subcompact,Manual,Small
+2.5,4,5.0,0.625,Petrol,Pickup Truck - Small,Manual,Large
+2.5,4,6.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+1.6,4,7.0,0.4,Petrol,Mid-size,Automated Manual,Mid
+6.5,12,7.0,0.5416666666666666,Premium Petrol,Two-seater,Automated Manual,Small
+1.6,4,9.0,0.4,Diesel,Mid-size,Automatic,Mid
+5.6,8,7.0,0.7,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.7,6,8.0,0.45,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+4.4,8,8.0,0.55,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Premium Petrol,Mid-size,Manual,Mid
+5.5,8,8.0,0.6875,Premium Petrol,Two-seater,Auto Select-Shift,Small
+2.0,4,7.0,0.5,Premium Petrol,Station wagon - Small,Automated Manual,Small
+6.7,12,8.0,0.5583333333333333,Premium Petrol,Station wagon - Mid-size,Auto Select-Shift,Mid
+5.3,8,6.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+2.5,4,6.0,0.625,Petrol,Pickup Truck - Small,Automatic,Large
+4.7,8,9.0,0.5875,Premium Petrol,Two-seater,Automatic,Small
+3.0,6,8.0,0.5,Premium Petrol,Full-size,Auto Select-Shift,Large
+4.4,8,8.0,0.55,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+1.5,4,8.0,0.375,Petrol,SUV - Small,CVT,Mid
+3.0,6,7.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+3.4,6,7.0,0.5666666666666667,Premium Petrol,Two-seater,Automated Manual,Small
+1.5,4,6.0,0.375,Premium Petrol,Mid-size,Manual,Mid
+3.6,6,8.0,0.6,Petrol,Full-size,Automatic,Large
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+3.0,6,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+3.6,6,6.0,0.6,Petrol,Minivan,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,Full-size,Automated Manual,Large
+3.6,6,8.0,0.6,Petrol,Mid-size,Automatic,Mid
+6.0,12,8.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+3.4,6,7.0,0.5666666666666667,Premium Petrol,Minicompact,Automated Manual,Small
+1.5,3,7.0,0.5,Premium Petrol,Minicompact,Automated Manual,Small
+6.4,8,8.0,0.8,Premium Petrol,Mid-size,Automatic,Mid
+1.5,4,9.0,0.375,Petrol,SUV - Small,Automatic,Mid
+4.0,8,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.7,4,8.0,0.675,Petrol,Pickup Truck - Small,Automatic,Large
+1.6,4,7.0,0.4,Petrol,SUV - Small,Automated Manual,Mid
+2.7,4,8.0,0.675,Petrol,Pickup Truck - Standard,Automatic,Large
+3.8,6,7.0,0.6333333333333333,Premium Petrol,Minicompact,Automated Manual,Small
+3.5,6,6.0,0.5833333333333334,Petrol,SUV - Standard,Auto Select-Shift,Large
+3.0,6,6.0,0.5,Premium Petrol,Two-seater,Manual,Small
+2.0,4,8.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.5,4,6.0,0.625,Petrol,Pickup Truck - Small,Automatic,Large
+3.0,6,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+3.5,6,6.0,0.5833333333333334,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,7.0,0.5,Petrol,Subcompact,Automated Manual,Small
+2.0,4,6.0,0.5,Premium Petrol,Minicompact,Manual,Small
+4.0,6,6.0,0.6666666666666666,Premium Petrol,Two-seater,Manual,Small
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+4.6,8,6.0,0.575,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.3,4,10.0,0.575,Petrol,Subcompact,Auto Select-Shift,Small
+1.5,4,6.0,0.375,Premium Petrol,Mid-size,Manual,Mid
+3.6,6,6.0,0.6,Petrol,SUV - Small,Manual,Mid
+2.0,4,6.0,0.5,Premium Petrol,Two-seater,Manual,Small
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+3.0,6,7.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+6.0,12,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.4,4,6.0,0.6,Petrol,SUV - Small,CVT,Mid
+4.4,8,6.0,0.55,Premium Petrol,Compact,Manual,Small
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Automated Manual,Mid
+3.0,6,6.0,0.5,Premium Petrol,Two-seater,Manual,Small
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+1.3,4,9.0,0.325,Petrol,SUV - Small,Automatic,Mid
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Automatic,Large
+3.6,6,8.0,0.6,Petrol,SUV - Standard,Automatic,Large
+5.0,8,10.0,0.625,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+2.3,4,10.0,0.575,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.5,4,0.0,0.625,Petrol,SUV - Standard,CVT,Large
+3.0,6,8.0,0.5,Premium Petrol,Full-size,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Premium Petrol,Compact,Automated Manual,Small
+2.0,4,6.0,0.5,Petrol,Compact,Manual,Small
+2.0,4,6.0,0.5,Premium Petrol,Full-size,Manual,Large
+3.6,6,6.0,0.6,Petrol,SUV - Small,Automatic,Mid
+2.0,4,10.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+1.6,4,6.0,0.4,Premium Petrol,Compact,Manual,Small
+3.6,6,9.0,0.6,Petrol,Minivan,Automatic,Large
+2.4,4,6.0,0.6,Petrol,Compact,CVT,Small
+3.5,6,8.0,0.5833333333333334,Petrol,Mid-size,Auto Select-Shift,Mid
+2.3,4,6.0,0.575,Petrol,Subcompact,Manual,Small
+6.2,8,10.0,0.775,Premium Petrol,SUV - Standard,Automatic,Large
+1.8,4,6.0,0.45,Premium Petrol,Subcompact,Automated Manual,Small
+4.0,8,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.6,6,10.0,0.6,Premium Petrol,Compact,Auto Select-Shift,Small
+3.6,6,6.0,0.6,Petrol,SUV - Small,Manual,Mid
+1.6,4,7.0,0.4,Premium Petrol,Mid-size,CVT,Mid
+3.5,6,9.0,0.5833333333333334,Petrol,SUV - Small,Auto Select-Shift,Mid
+4.3,6,6.0,0.7166666666666667,Petrol,Pickup Truck - Standard,Automatic,Large
+4.3,6,6.0,0.7166666666666667,E85,Pickup Truck - Standard,Automatic,Large
+2.4,4,6.0,0.6,Petrol,SUV - Small,CVT,Mid
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Manual,Small
+3.6,6,8.0,0.6,Petrol,SUV - Standard,Automatic,Large
+6.2,8,10.0,0.775,Premium Petrol,SUV - Standard,Automatic,Large
+1.4,4,5.0,0.35,Petrol,Minicompact,Manual,Small
+2.3,4,6.0,0.575,Petrol,Subcompact,Manual,Small
+3.2,6,9.0,0.5333333333333333,Petrol,SUV - Small,Automatic,Mid
+4.0,6,5.0,0.6666666666666666,Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Petrol,SUV - Standard,Automatic,Large
+2.0,4,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+3.0,6,6.0,0.5,Premium Petrol,Two-seater,Manual,Small
+2.0,4,6.0,0.5,Premium Petrol,Minicompact,Auto Select-Shift,Small
+5.3,8,6.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+5.7,8,8.0,0.7125,Petrol,Pickup Truck - Standard,Automatic,Large
+3.5,6,6.0,0.5833333333333334,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.3,4,10.0,0.575,Petrol,Subcompact,Auto Select-Shift,Small
+2.0,4,10.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.0,6,7.0,0.5,Premium Petrol,Mid-size,Automated Manual,Mid
+1.6,4,7.0,0.4,Petrol,Compact,Automated Manual,Small
+1.4,4,6.0,0.35,Petrol,Compact,Manual,Small
+2.9,6,8.0,0.48333333333333334,Premium Petrol,Full-size,Automated Manual,Large
+2.0,4,6.0,0.5,Premium Petrol,Compact,Manual,Small
+4.0,6,6.0,0.6666666666666666,Premium Petrol,Two-seater,Manual,Small
+6.2,8,7.0,0.775,Premium Petrol,Two-seater,Automated Manual,Small
+2.3,4,10.0,0.575,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+2.0,4,7.0,0.5,Premium Petrol,Two-seater,Automated Manual,Small
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,0.0,0.5,Petrol,Mid-size,CVT,Mid
+2.0,4,6.0,0.5,Premium Petrol,Mid-size,Manual,Mid
+2.5,4,6.0,0.625,Petrol,Mid-size,Auto Select-Shift,Mid
+3.5,6,6.0,0.5833333333333334,E85,SUV - Standard,Auto Select-Shift,Large
+1.6,4,7.0,0.4,Petrol,Full-size,Automated Manual,Large
+4.6,8,6.0,0.575,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+6.2,8,10.0,0.775,Premium Petrol,Pickup Truck - Standard,Automatic,Large
+4.0,6,7.0,0.6666666666666666,Premium Petrol,Two-seater,Automated Manual,Small
+4.0,8,7.0,0.5,Premium Petrol,Compact,Automatic,Small
+6.2,8,8.0,0.775,Premium Petrol,Full-size,Automatic,Large
+1.4,4,6.0,0.35,Petrol,Compact,Auto Select-Shift,Small
+6.0,12,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+1.5,3,6.0,0.5,Premium Petrol,Mid-size,Manual,Mid
+4.4,8,8.0,0.55,Premium Petrol,Full-size,Auto Select-Shift,Large
+3.0,6,9.0,0.5,Premium Petrol,Compact,Automatic,Small
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+4.8,8,8.0,0.6,Premium Petrol,SUV - Standard,Automatic,Large
+2.5,4,0.0,0.625,Petrol,Mid-size,CVT,Mid
+3.0,6,8.0,0.5,Diesel,Pickup Truck - Standard,Automatic,Large
+2.0,4,8.0,0.5,Petrol,Station wagon - Small,CVT,Small
+2.0,4,0.0,0.5,Petrol,Full-size,CVT,Large
+1.4,4,6.0,0.35,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,9.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+1.8,4,6.0,0.45,Petrol,Mid-size,Manual,Mid
+4.0,8,8.0,0.5,Premium Petrol,Mid-size,Automated Manual,Mid
+1.6,4,7.0,0.4,Petrol,SUV - Small,Automated Manual,Mid
+3.6,6,8.0,0.6,Premium Petrol,SUV - Standard,Automatic,Large
+1.0,3,6.0,0.3333333333333333,Petrol,Compact,Auto Select-Shift,Small
+6.5,12,7.0,0.5416666666666666,Premium Petrol,Two-seater,Automated Manual,Small
+4.0,8,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.8,8,8.0,0.475,Premium Petrol,SUV - Standard,Automatic,Large
+2.0,4,8.0,0.5,Premium Petrol,Station wagon - Small,Auto Select-Shift,Small
+4.0,8,9.0,0.5,Premium Petrol,Compact,Automatic,Small
+3.0,6,6.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+4.0,8,8.0,0.5,Premium Petrol,Minicompact,Automated Manual,Small
+1.2,3,0.0,0.39999999999999997,Petrol,Compact,CVT,Small
+4.0,8,9.0,0.5,Premium Petrol,Compact,Automatic,Small
+3.0,6,9.0,0.5,Premium Petrol,Two-seater,Automatic,Small
+1.8,4,0.0,0.45,Petrol,Compact,CVT,Small
+4.4,8,8.0,0.55,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.5,4,7.0,0.625,Premium Petrol,Two-seater,Automated Manual,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+6.2,8,10.0,0.775,Premium Petrol,SUV - Standard,Automatic,Large
+3.5,6,8.0,0.5833333333333334,Premium Petrol,Full-size,Auto Select-Shift,Large
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+5.0,8,8.0,0.625,Premium Petrol,Compact,Auto Select-Shift,Small
+6.0,12,8.0,0.5,Premium Petrol,Compact,Automated Manual,Small
+3.0,6,8.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+6.6,12,8.0,0.5499999999999999,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,7.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+6.8,8,8.0,0.85,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+1.2,3,5.0,0.39999999999999997,Petrol,Compact,Manual,Small
+2.0,4,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+4.2,8,7.0,0.525,Premium Petrol,Subcompact,Automated Manual,Small
+1.6,4,7.0,0.4,Petrol,Mid-size,Automated Manual,Mid
+2.7,6,6.0,0.45,Premium Petrol,Two-seater,Manual,Small
+3.6,6,9.0,0.6,Petrol,Mid-size,Automatic,Mid
+2.0,4,9.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.6,6,6.0,0.6,Petrol,Compact,Manual,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+4.7,8,6.0,0.5875,Premium Petrol,Two-seater,Manual,Small
+5.3,8,6.0,0.6625,E85,Pickup Truck - Standard,Automatic,Large
+5.3,8,10.0,0.6625,E85,Pickup Truck - Standard,Automatic,Large
+3.5,6,10.0,0.5833333333333334,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+2.4,4,5.0,0.6,Petrol,SUV - Small,Manual,Mid
+2.0,4,8.0,0.5,Petrol,SUV - Small,Automatic,Mid
+3.5,6,6.0,0.5833333333333334,Petrol,SUV - Standard,Auto Select-Shift,Large
+2.5,4,6.0,0.625,Petrol,SUV - Small,Manual,Mid
+3.8,6,8.0,0.6333333333333333,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Petrol,Mid-size,Manual,Mid
+2.7,6,10.0,0.45,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+4.0,6,5.0,0.6666666666666666,Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,7.0,0.5,Premium Petrol,Compact,Automated Manual,Small
+1.4,4,6.0,0.35,Petrol,SUV - Small,Auto Select-Shift,Mid
+1.6,4,6.0,0.4,Petrol,Subcompact,Auto Select-Shift,Small
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Automated Manual,Small
+3.6,6,9.0,0.6,Petrol,SUV - Standard,Automatic,Large
+2.0,4,6.0,0.5,Premium Petrol,Compact,Manual,Small
+2.5,4,8.0,0.625,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.7,6,7.0,0.6166666666666667,Premium Petrol,Two-seater,Auto Select-Shift,Small
+2.0,4,8.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+2.0,4,7.0,0.5,Premium Petrol,Station wagon - Small,Automated Manual,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+4.0,6,7.0,0.6666666666666666,Premium Petrol,Two-seater,Automated Manual,Small
+2.0,4,9.0,0.5,Premium Petrol,Subcompact,Automatic,Small
+4.3,6,6.0,0.7166666666666667,Petrol,Pickup Truck - Standard,Automatic,Large
+2.0,4,6.0,0.5,Premium Petrol,Two-seater,Manual,Small
+3.0,6,7.0,0.5,Premium Petrol,SUV - Small,Automated Manual,Mid
+3.5,6,6.0,0.5833333333333334,Premium Petrol,SUV - Standard,CVT,Large
+3.5,6,6.0,0.5833333333333334,E85,SUV - Standard,Auto Select-Shift,Large
+2.0,4,7.0,0.5,Premium Petrol,SUV - Small,Automated Manual,Mid
+3.5,6,6.0,0.5833333333333334,Petrol,SUV - Small,Auto Select-Shift,Mid
+1.5,3,8.0,0.5,Petrol,SUV - Small,CVT,Mid
+5.3,8,6.0,0.6625,E85,SUV - Standard,Automatic,Large
+2.7,6,10.0,0.45,Petrol,SUV - Small,Auto Select-Shift,Mid
+4.4,8,8.0,0.55,Premium Petrol,Full-size,Auto Select-Shift,Large
+4.0,8,9.0,0.5,Premium Petrol,Compact,Automatic,Small
+2.0,4,8.0,0.5,E85,Special Purpose Vehicle,Auto Select-Shift,Large
+2.0,4,7.0,0.5,Premium Petrol,Station wagon - Mid-size,Automated Manual,Mid
+4.4,8,7.0,0.55,Premium Petrol,Subcompact,Automated Manual,Small
+4.0,8,9.0,0.5,Premium Petrol,Subcompact,Automatic,Small
+3.0,6,7.0,0.5,Premium Petrol,Mid-size,Automated Manual,Mid
+5.6,8,7.0,0.7,Petrol,SUV - Standard,Auto Select-Shift,Large
+3.5,6,9.0,0.5833333333333334,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.6,6,8.0,0.6,Petrol,SUV - Small,Automatic,Mid
+6.0,12,8.0,0.5,Premium Petrol,Minicompact,Automated Manual,Small
+1.6,4,6.0,0.4,Petrol,Full-size,Automated Manual,Large
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+1.4,4,6.0,0.35,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.0,4,9.0,0.5,Premium Petrol,Subcompact,Automatic,Small
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+2.9,6,8.0,0.48333333333333334,Premium Petrol,Full-size,Automated Manual,Large
+3.7,6,7.0,0.6166666666666667,Premium Petrol,Subcompact,Auto Select-Shift,Small
+2.0,4,8.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.5,6,10.0,0.5833333333333334,Premium Petrol,Subcompact,CVT,Small
+3.0,6,9.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+5.7,8,6.0,0.7125,Petrol,Pickup Truck - Standard,Automatic,Large
+2.0,4,8.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+1.5,4,9.0,0.375,Petrol,SUV - Small,Automatic,Mid
+4.0,8,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+4.0,8,8.0,0.5,Premium Petrol,Full-size,Auto Select-Shift,Large
+4.4,8,8.0,0.55,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,5.0,0.5,Petrol,SUV - Small,Manual,Mid
+4.0,8,7.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+3.6,6,6.0,0.6,Petrol,Pickup Truck - Small,Automatic,Large
+2.0,4,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,6.0,0.5,Premium Petrol,Two-seater,Manual,Small
+2.0,4,6.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.8,6,7.0,0.6333333333333333,Premium Petrol,Minicompact,Manual,Small
+3.5,6,7.0,0.5833333333333334,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,6.0,0.5,Premium Petrol,Subcompact,Manual,Small
+2.4,4,9.0,0.6,Petrol,SUV - Small,Automatic,Mid
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.6,6,6.0,0.6,Petrol,SUV - Small,Automatic,Mid
+3.0,6,9.0,0.5,Premium Petrol,Two-seater,Automatic,Small
+4.4,8,8.0,0.55,Premium Petrol,Compact,Auto Select-Shift,Small
+1.8,4,0.0,0.45,Petrol,SUV - Small,CVT,Mid
+2.4,4,6.0,0.6,Petrol,SUV - Small,Automatic,Mid
+6.7,12,8.0,0.5583333333333333,Premium Petrol,Full-size,Auto Select-Shift,Large
+2.0,4,8.0,0.5,Petrol,Special Purpose Vehicle,Auto Select-Shift,Large
+3.0,6,8.0,0.5,Premium Petrol,Two-seater,Auto Select-Shift,Small
+2.5,4,6.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.9,6,8.0,0.48333333333333334,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+6.7,12,8.0,0.5583333333333333,Premium Petrol,Full-size,Auto Select-Shift,Large
+3.6,6,10.0,0.6,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,7.0,0.5,Premium Petrol,Compact,Automated Manual,Small
+4.4,8,8.0,0.55,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,8.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+6.6,12,8.0,0.5499999999999999,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,9.0,0.5,Premium Petrol,SUV - Small,Automatic,Mid
+2.4,4,6.0,0.6,Petrol,Full-size,Auto Select-Shift,Large
+3.5,6,9.0,0.5833333333333334,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.9,6,8.0,0.48333333333333334,Premium Petrol,Full-size,Automated Manual,Large
+2.0,4,6.0,0.5,Petrol,Compact,Auto Select-Shift,Small
+3.4,6,7.0,0.5666666666666667,Premium Petrol,Minicompact,Automated Manual,Small
+2.5,4,6.0,0.625,Petrol,Special Purpose Vehicle,Auto Select-Shift,Large
+4.0,8,9.0,0.5,Premium Petrol,SUV - Standard,Automatic,Large
+5.3,8,10.0,0.6625,E85,Pickup Truck - Standard,Automatic,Large
+5.2,10,7.0,0.52,Premium Petrol,Two-seater,Automated Manual,Small
+2.0,4,5.0,0.5,Petrol,Station wagon - Small,Manual,Small
+6.2,8,7.0,0.775,Premium Petrol,Two-seater,Automated Manual,Small
+2.4,4,9.0,0.6,Petrol,SUV - Small,Automatic,Mid
+2.0,4,8.0,0.5,Premium Petrol,Mid-size,Automated Manual,Mid
+3.6,6,6.0,0.6,Petrol,Full-size,Auto Select-Shift,Large
+6.2,8,8.0,0.775,Premium Petrol,Mid-size,Automatic,Mid
+1.4,4,6.0,0.35,Petrol,Minicompact,Automatic,Small
+2.5,4,6.0,0.625,Petrol,SUV - Small,Manual,Mid
+2.3,4,10.0,0.575,Petrol,Subcompact,Auto Select-Shift,Small
+2.3,4,10.0,0.575,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Diesel,Pickup Truck - Standard,Automatic,Large
+1.6,4,6.0,0.4,Petrol,Full-size,Automated Manual,Large
+2.5,4,8.0,0.625,Petrol,SUV - Small,CVT,Mid
+2.7,4,8.0,0.675,Petrol,Pickup Truck - Standard,Automatic,Large
+1.6,4,6.0,0.4,Petrol,Compact,Auto Select-Shift,Small
+2.0,4,6.0,0.5,Premium Petrol,Compact,Manual,Small
+1.6,4,6.0,0.4,Petrol,Compact,Manual,Small
+5.0,8,8.0,0.625,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,8.0,0.5,Premium Petrol,Mid-size,Auto Select-Shift,Mid
+3.5,6,10.0,0.5833333333333334,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+5.2,8,6.0,0.65,Premium Petrol,Subcompact,Manual,Small
+2.0,4,6.0,0.5,Petrol,Mid-size,Manual,Mid
+3.0,6,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,6.0,0.5,Petrol,SUV - Small,Auto Select-Shift,Mid
+5.2,10,7.0,0.52,Premium Petrol,Two-seater,Automated Manual,Small
+6.4,8,8.0,0.8,Premium Petrol,Mid-size,Automatic,Mid
+1.4,4,6.0,0.35,Petrol,Mid-size,Automatic,Mid
+5.0,8,6.0,0.625,Petrol,Subcompact,Manual,Small
+3.5,6,6.0,0.5833333333333334,Petrol,SUV - Standard,Auto Select-Shift,Large
+3.0,6,9.0,0.5,Premium Petrol,Station wagon - Mid-size,Automatic,Mid
+4.4,8,8.0,0.55,Premium Petrol,Compact,Auto Select-Shift,Small
+2.3,4,10.0,0.575,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+3.5,6,10.0,0.5833333333333334,Petrol,SUV - Standard,Auto Select-Shift,Large
+5.3,8,10.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+5.0,8,6.0,0.625,Petrol,Subcompact,Manual,Small
+1.5,4,5.0,0.375,Petrol,Compact,Manual,Small
+4.4,8,6.0,0.55,Premium Petrol,Mid-size,Manual,Mid
+3.5,6,6.0,0.5833333333333334,Petrol,Pickup Truck - Small,Auto Select-Shift,Large
+5.0,8,6.0,0.625,E85,Pickup Truck - Standard,Auto Select-Shift,Large
+3.5,6,6.0,0.5833333333333334,Petrol,Pickup Truck - Small,Auto Select-Shift,Large
+2.5,4,6.0,0.625,Petrol,Compact,Auto Select-Shift,Small
+2.5,4,8.0,0.625,Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,10.0,0.5,Premium Petrol,SUV - Small,Auto Select-Shift,Mid
+3.6,6,8.0,0.6,Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,5.0,0.5,Petrol,Mid-size,Manual,Mid
+4.0,8,9.0,0.5,Premium Petrol,Full-size,Automatic,Large
+1.6,4,7.0,0.4,Petrol,Mid-size,Automated Manual,Mid
+2.0,4,6.0,0.5,Premium Petrol,Subcompact,Manual,Small
+2.0,4,7.0,0.5,Premium Petrol,Mid-size,Automated Manual,Mid
+2.0,4,6.0,0.5,Petrol,Mid-size,Auto Select-Shift,Mid
+2.0,4,7.0,0.5,Petrol,Mid-size,CVT,Mid
+2.0,4,0.0,0.5,Petrol,Mid-size,CVT,Mid
+2.3,4,7.0,0.575,Petrol,SUV - Small,Manual,Mid
+5.7,8,6.0,0.7125,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+5.0,8,10.0,0.625,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+3.5,6,0.0,0.5833333333333334,Petrol,SUV - Small,CVT,Mid
+2.5,4,6.0,0.625,Petrol,SUV - Small,CVT,Mid
+2.0,4,6.0,0.5,Premium Petrol,Compact,Manual,Small
+3.7,6,6.0,0.6166666666666667,Petrol,Special Purpose Vehicle,Automatic,Large
+1.4,4,6.0,0.35,Petrol,SUV - Small,Auto Select-Shift,Mid
+2.5,4,8.0,0.625,Petrol,SUV - Small,Auto Select-Shift,Mid
+3.6,6,6.0,0.6,Petrol,Mid-size,Auto Select-Shift,Mid
+3.0,6,8.0,0.5,Premium Petrol,Subcompact,Auto Select-Shift,Small
+6.2,8,8.0,0.775,Premium Petrol,Pickup Truck - Standard,Automatic,Large
+3.0,6,7.0,0.5,Premium Petrol,Minicompact,Manual,Small
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
+2.5,4,6.0,0.625,Petrol,Pickup Truck - Small,Automatic,Large
+3.0,6,6.0,0.5,Premium Petrol,Subcompact,Manual,Small
+2.7,4,6.0,0.675,Petrol,SUV - Small,Auto Select-Shift,Mid
+5.3,8,6.0,0.6625,E85,Pickup Truck - Standard,Automatic,Large
+2.0,4,8.0,0.5,Premium Petrol,SUV - Standard,Auto Select-Shift,Large
+3.5,6,6.0,0.5833333333333334,Petrol,SUV - Standard,Auto Select-Shift,Large
+2.5,4,0.0,0.625,Petrol,SUV - Small,CVT,Mid
+2.0,4,8.0,0.5,Premium Petrol,Compact,Auto Select-Shift,Small
+2.0,4,6.0,0.5,Premium Petrol,Compact,Manual,Small
+2.3,4,10.0,0.575,Petrol,SUV - Standard,Auto Select-Shift,Large
+2.0,4,7.0,0.5,Premium Petrol,SUV - Small,Automated Manual,Mid
+1.5,4,7.0,0.375,Petrol,Mid-size,CVT,Mid
+3.5,6,10.0,0.5833333333333334,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+3.8,6,9.0,0.6333333333333333,Petrol,Pickup Truck - Standard,Auto Select-Shift,Large
+6.0,12,8.0,0.5,Premium Petrol,Subcompact,Automated Manual,Small
+5.3,8,8.0,0.6625,Petrol,Pickup Truck - Standard,Automatic,Large
+5.3,8,6.0,0.6625,Petrol,SUV - Standard,Automatic,Large
