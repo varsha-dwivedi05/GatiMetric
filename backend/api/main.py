@@ -48,6 +48,7 @@ from carbon_predictor.config import (
     load_india_factors,
 )
 from carbon_predictor.db import (
+    DuplicateEmailError,
     create_user,
     delete_audit,
     delete_comparison,
@@ -324,7 +325,7 @@ def register(payload: RegisterRequest, response: Response) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     try:
         user = create_user(payload.name, payload.email, pw_hash)
-    except sqlite3.IntegrityError as exc:
+    except (sqlite3.IntegrityError, DuplicateEmailError) as exc:
         raise HTTPException(
             status_code=409, detail="An account with this email already exists."
         ) from exc

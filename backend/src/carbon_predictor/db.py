@@ -1,107 +1,147 @@
-"""Minimal SQLite persistence layer for users, saved fleet audits, and saved comparisons.
+"""Dual-backend persistence layer via SQLAlchemy 2.x (SQLite locally, PostgreSQL in prod).
 
-Note: Uses Python stdlib sqlite3 (zero extra native dependencies) while reading DATABASE_URL.
-If a PostgreSQL URL is supplied without SQLAlchemy/psycopg installed, raises a clear error.
+Reads DATABASE_URL:
+  - sqlite:///path/to/gatimetric.db  (local default, zero setup)
+  - sqlite:///:memory:               (tests)
+  - postgres://... / postgresql://... / postgresql+psycopg://...  (Render / Neon / Supabase / RDS)
 """
 
 from __future__ import annotations
 
 import json
-import sqlite3
-from collections.abc import Iterator
-from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from sqlalchemy import (
+    Column,
+    Engine,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    MetaData,
+    Table,
+    Text,
+    create_engine,
+    delete,
+    event,
+    insert,
+    select,
+)
+from sqlalchemy.exc import IntegrityError
+
 from carbon_predictor.config import get_database_url
 
 
-def resolve_sqlite_path(database_url: str | None = None) -> Path:
-    url = database_url or get_database_url()
-    if url.startswith("sqlite:///"):
+class DuplicateEmailError(Exception):
+    """Raised when registering an email that already exists."""
+
+
+metadata = MetaData()
+
+users_table = Table(
+    "users",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("name", Text, nullable=False),
+    Column("email", Text, nullable=False, unique=True),
+    Column("password_hash", Text, nullable=False),
+    Column("created_at", Text, nullable=False),
+)
+
+saved_audits_table = Table(
+    "saved_audits",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False),
+    Column("title", Text, nullable=False),
+    Column("created_at", Text, nullable=False),
+    Column("driving_profile", Text, nullable=False),
+    Column("grid_label", Text, nullable=False),
+    Column("grid_gco2_per_kwh", Float, nullable=False),
+    Column("include_wtt", Integer, nullable=False),
+    Column("include_td_loss", Integer, nullable=False),
+    Column("total_vehicles", Integer, nullable=False),
+    Column("total_annual_co2_tonnes", Float, nullable=False),
+    Column("total_annual_energy_cost_inr", Float, nullable=False),
+    Column("total_ev_switch_saving_t_yr", Float, nullable=False),
+    Column("total_ev_switch_saving_inr_yr", Float, nullable=False),
+    Column("payload_json", Text, nullable=False),
+)
+
+saved_comparisons_table = Table(
+    "saved_comparisons",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False),
+    Column("title", Text, nullable=False),
+    Column("created_at", Text, nullable=False),
+    Column("segment", Text, nullable=False),
+    Column("annual_km", Float, nullable=False),
+    Column("driving_profile", Text, nullable=False),
+    Column("grid_gco2_per_kwh", Float, nullable=False),
+    Column("include_wtt", Integer, nullable=False),
+    Column("include_td_loss", Integer, nullable=False),
+    Column("baseline_label", Text, nullable=False),
+    Column("request_json", Text, nullable=False),
+    Column("payload_json", Text, nullable=False),
+)
+
+Index("idx_audits_user", saved_audits_table.c.user_id, saved_audits_table.c.created_at.desc())
+Index(
+    "idx_comps_user",
+    saved_comparisons_table.c.user_id,
+    saved_comparisons_table.c.created_at.desc(),
+)
+
+_ENGINES: dict[str, Engine] = {}
+
+
+def normalize_database_url(database_url: str | None = None) -> str:
+    """Normalize SQLite paths and upgrade postgres:// -> postgresql+psycopg://."""
+    url = (database_url or get_database_url()).strip()
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgres://")
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql://")
+    if url.startswith("sqlite:///") and url != "sqlite:///:memory:":
         raw = url.removeprefix("sqlite:///")
         path = Path(raw)
         path.parent.mkdir(parents=True, exist_ok=True)
-        return path
-    if url == "sqlite:///:memory:":
-        return Path(":memory:")
-    raise RuntimeError(
-        f"DATABASE_URL='{url}' requires SQLAlchemy + driver (e.g. psycopg). "
-        "This offline runtime uses stdlib sqlite3 — supply a sqlite:/// URL."
-    )
+    return url
 
 
-@contextmanager
-def get_conn(database_url: str | None = None) -> Iterator[sqlite3.Connection]:
-    path = resolve_sqlite_path(database_url)
-    conn = sqlite3.connect(str(path), check_same_thread=False)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON;")
-    try:
-        yield conn
-        conn.commit()
-    except Exception:
-        conn.rollback()
-        raise
-    finally:
-        conn.close()
+def get_engine(database_url: str | None = None) -> Engine:
+    """Return cached SQLAlchemy engine for the normalized DATABASE_URL."""
+    url = normalize_database_url(database_url)
+    engine = _ENGINES.get(url)
+    if engine is not None:
+        return engine
+
+    if url.startswith("sqlite:"):
+        engine = create_engine(
+            url,
+            connect_args={"check_same_thread": False},
+            future=True,
+        )
+
+        @event.listens_for(engine, "connect")
+        def _set_sqlite_pragma(dbapi_conn: Any, _rec: Any) -> None:
+            cursor = dbapi_conn.cursor()
+            cursor.execute("PRAGMA foreign_keys=ON")
+            cursor.close()
+    else:
+        engine = create_engine(url, pool_pre_ping=True, future=True)
+
+    _ENGINES[url] = engine
+    return engine
 
 
 def init_db(database_url: str | None = None) -> None:
-    """Create tables idempotently."""
-    with get_conn(database_url) as conn:
-        conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS users (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                email TEXT NOT NULL UNIQUE,
-                password_hash TEXT NOT NULL,
-                created_at TEXT NOT NULL
-            );
-
-            CREATE TABLE IF NOT EXISTS saved_audits (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id INTEGER NOT NULL,
-                title TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                driving_profile TEXT NOT NULL,
-                grid_label TEXT NOT NULL,
-                grid_gco2_per_kwh REAL NOT NULL,
-                include_wtt INTEGER NOT NULL,
-                include_td_loss INTEGER NOT NULL,
-                total_vehicles INTEGER NOT NULL,
-                total_annual_co2_tonnes REAL NOT NULL,
-                total_annual_energy_cost_inr REAL NOT NULL,
-                total_ev_switch_saving_t_yr REAL NOT NULL,
-                total_ev_switch_saving_inr_yr REAL NOT NULL,
-                payload_json TEXT NOT NULL,
-                FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
-            );
-
-            CREATE TABLE IF NOT EXISTS saved_comparisons (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id INTEGER NOT NULL,
-                title TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                segment TEXT NOT NULL,
-                annual_km REAL NOT NULL,
-                driving_profile TEXT NOT NULL,
-                grid_gco2_per_kwh REAL NOT NULL,
-                include_wtt INTEGER NOT NULL,
-                include_td_loss INTEGER NOT NULL,
-                baseline_label TEXT NOT NULL,
-                request_json TEXT NOT NULL,
-                payload_json TEXT NOT NULL,
-                FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
-            );
-
-            CREATE INDEX IF NOT EXISTS idx_audits_user ON saved_audits (user_id, created_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_comps_user
-                ON saved_comparisons (user_id, created_at DESC);
-            """
-        )
+    """Create tables idempotently on SQLite or PostgreSQL."""
+    engine = get_engine(database_url)
+    metadata.create_all(engine)
 
 
 def _now_iso() -> str:
@@ -113,30 +153,49 @@ def create_user(
 ) -> dict[str, Any]:
     clean_email = email.strip().lower()
     created_at = _now_iso()
-    with get_conn(database_url) as conn:
-        cur = conn.execute(
-            "INSERT INTO users (name, email, password_hash, created_at) VALUES (?, ?, ?, ?)",
-            (name.strip(), clean_email, password_hash, created_at),
-        )
-        uid = int(cur.lastrowid)
+    engine = get_engine(database_url)
+    try:
+        with engine.begin() as conn:
+            res = conn.execute(
+                insert(users_table).values(
+                    name=name.strip(),
+                    email=clean_email,
+                    password_hash=password_hash,
+                    created_at=created_at,
+                )
+            )
+            uid = int(res.inserted_primary_key[0])
+    except IntegrityError as exc:
+        raise DuplicateEmailError("An account with this email already exists.") from exc
     return {"id": uid, "name": name.strip(), "email": clean_email, "created_at": created_at}
 
 
 def get_user_by_email(email: str, database_url: str | None = None) -> dict[str, Any] | None:
-    with get_conn(database_url) as conn:
+    engine = get_engine(database_url)
+    with engine.connect() as conn:
         row = conn.execute(
-            "SELECT id, name, email, password_hash, created_at FROM users WHERE email = ?",
-            (email.strip().lower(),),
-        ).fetchone()
+            select(
+                users_table.c.id,
+                users_table.c.name,
+                users_table.c.email,
+                users_table.c.password_hash,
+                users_table.c.created_at,
+            ).where(users_table.c.email == email.strip().lower())
+        ).mappings().first()
     return dict(row) if row else None
 
 
 def get_user_by_id(user_id: int, database_url: str | None = None) -> dict[str, Any] | None:
-    with get_conn(database_url) as conn:
+    engine = get_engine(database_url)
+    with engine.connect() as conn:
         row = conn.execute(
-            "SELECT id, name, email, created_at FROM users WHERE id = ?",
-            (user_id,),
-        ).fetchone()
+            select(
+                users_table.c.id,
+                users_table.c.name,
+                users_table.c.email,
+                users_table.c.created_at,
+            ).where(users_table.c.id == user_id)
+        ).mappings().first()
     return dict(row) if row else None
 
 
@@ -145,49 +204,57 @@ def save_audit(
 ) -> dict[str, Any]:
     summary = audit_result.get("summary", {})
     created_at = _now_iso()
-    with get_conn(database_url) as conn:
-        cur = conn.execute(
-            """
-            INSERT INTO saved_audits (
-                user_id, title, created_at, driving_profile, grid_label, grid_gco2_per_kwh,
-                include_wtt, include_td_loss, total_vehicles, total_annual_co2_tonnes,
-                total_annual_energy_cost_inr, total_ev_switch_saving_t_yr,
-                total_ev_switch_saving_inr_yr, payload_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                user_id,
-                title.strip(),
-                created_at,
-                str(summary.get("driving_profile", "city_india_traffic")),
-                str(summary.get("grid_label", "")),
-                float(summary.get("grid_gco2_per_kwh", 0.0)),
-                1 if summary.get("include_wtt", True) else 0,
-                1 if summary.get("include_td_loss", False) else 0,
-                int(summary.get("total_vehicles", 0)),
-                float(summary.get("total_annual_co2_tonnes", 0.0)),
-                float(summary.get("total_annual_energy_cost_inr", 0.0)),
-                float(summary.get("total_ev_switch_saving_t_yr", 0.0)),
-                float(summary.get("total_ev_switch_saving_inr_yr", 0.0)),
-                json.dumps(audit_result),
-            ),
+    engine = get_engine(database_url)
+    with engine.begin() as conn:
+        res = conn.execute(
+            insert(saved_audits_table).values(
+                user_id=user_id,
+                title=title.strip(),
+                created_at=created_at,
+                driving_profile=str(summary.get("driving_profile", "city_india_traffic")),
+                grid_label=str(summary.get("grid_label", "")),
+                grid_gco2_per_kwh=float(summary.get("grid_gco2_per_kwh", 0.0)),
+                include_wtt=1 if summary.get("include_wtt", True) else 0,
+                include_td_loss=1 if summary.get("include_td_loss", False) else 0,
+                total_vehicles=int(summary.get("total_vehicles", 0)),
+                total_annual_co2_tonnes=float(summary.get("total_annual_co2_tonnes", 0.0)),
+                total_annual_energy_cost_inr=float(
+                    summary.get("total_annual_energy_cost_inr", 0.0)
+                ),
+                total_ev_switch_saving_t_yr=float(summary.get("total_ev_switch_saving_t_yr", 0.0)),
+                total_ev_switch_saving_inr_yr=float(
+                    summary.get("total_ev_switch_saving_inr_yr", 0.0)
+                ),
+                payload_json=json.dumps(audit_result),
+            )
         )
-        aid = int(cur.lastrowid)
+        aid = int(res.inserted_primary_key[0])
     return {"id": aid, "title": title.strip(), "created_at": created_at, "summary": summary}
 
 
 def list_audits(user_id: int, database_url: str | None = None) -> list[dict[str, Any]]:
-    with get_conn(database_url) as conn:
+    t = saved_audits_table
+    engine = get_engine(database_url)
+    with engine.connect() as conn:
         rows = conn.execute(
-            """
-            SELECT id, title, created_at, driving_profile, grid_label, grid_gco2_per_kwh,
-                   include_wtt, include_td_loss, total_vehicles, total_annual_co2_tonnes,
-                   total_annual_energy_cost_inr, total_ev_switch_saving_t_yr,
-                   total_ev_switch_saving_inr_yr
-            FROM saved_audits WHERE user_id = ? ORDER BY created_at DESC, id DESC
-            """,
-            (user_id,),
-        ).fetchall()
+            select(
+                t.c.id,
+                t.c.title,
+                t.c.created_at,
+                t.c.driving_profile,
+                t.c.grid_label,
+                t.c.grid_gco2_per_kwh,
+                t.c.include_wtt,
+                t.c.include_td_loss,
+                t.c.total_vehicles,
+                t.c.total_annual_co2_tonnes,
+                t.c.total_annual_energy_cost_inr,
+                t.c.total_ev_switch_saving_t_yr,
+                t.c.total_ev_switch_saving_inr_yr,
+            )
+            .where(t.c.user_id == user_id)
+            .order_by(t.c.created_at.desc(), t.c.id.desc())
+        ).mappings().all()
     return [
         {
             **dict(r),
@@ -201,11 +268,12 @@ def list_audits(user_id: int, database_url: str | None = None) -> list[dict[str,
 def get_audit(
     user_id: int, audit_id: int, database_url: str | None = None
 ) -> dict[str, Any] | None:
-    with get_conn(database_url) as conn:
+    t = saved_audits_table
+    engine = get_engine(database_url)
+    with engine.connect() as conn:
         row = conn.execute(
-            "SELECT * FROM saved_audits WHERE id = ? AND user_id = ?",
-            (audit_id, user_id),
-        ).fetchone()
+            select(t).where(t.c.id == audit_id, t.c.user_id == user_id)
+        ).mappings().first()
     if not row:
         return None
     d = dict(row)
@@ -217,12 +285,11 @@ def get_audit(
 
 
 def delete_audit(user_id: int, audit_id: int, database_url: str | None = None) -> bool:
-    with get_conn(database_url) as conn:
-        cur = conn.execute(
-            "DELETE FROM saved_audits WHERE id = ? AND user_id = ?",
-            (audit_id, user_id),
-        )
-    return cur.rowcount > 0
+    t = saved_audits_table
+    engine = get_engine(database_url)
+    with engine.begin() as conn:
+        res = conn.execute(delete(t).where(t.c.id == audit_id, t.c.user_id == user_id))
+    return (res.rowcount or 0) > 0
 
 
 def save_comparison(
@@ -233,49 +300,55 @@ def save_comparison(
     database_url: str | None = None,
 ) -> dict[str, Any]:
     created_at = _now_iso()
-    with get_conn(database_url) as conn:
-        cur = conn.execute(
-            """
-            INSERT INTO saved_comparisons (
-                user_id, title, created_at, segment, annual_km, driving_profile,
-                grid_gco2_per_kwh, include_wtt, include_td_loss, baseline_label,
-                request_json, payload_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                user_id,
-                title.strip(),
-                created_at,
-                str(comparison_result.get("segment", request_params.get("segment", "All"))),
-                float(comparison_result.get("annual_km", request_params.get("annual_km", 15000))),
-                str(
+    engine = get_engine(database_url)
+    with engine.begin() as conn:
+        res = conn.execute(
+            insert(saved_comparisons_table).values(
+                user_id=user_id,
+                title=title.strip(),
+                created_at=created_at,
+                segment=str(comparison_result.get("segment", request_params.get("segment", "All"))),
+                annual_km=float(
+                    comparison_result.get("annual_km", request_params.get("annual_km", 15000))
+                ),
+                driving_profile=str(
                     comparison_result.get(
                         "driving_profile",
                         request_params.get("driving_profile", "city_india_traffic"),
                     )
                 ),
-                float(comparison_result.get("grid_gco2_per_kwh", 0.0)),
-                1 if comparison_result.get("include_wtt", True) else 0,
-                1 if comparison_result.get("include_td_loss", False) else 0,
-                str(comparison_result.get("baseline_label", "")),
-                json.dumps(request_params),
-                json.dumps(comparison_result),
-            ),
+                grid_gco2_per_kwh=float(comparison_result.get("grid_gco2_per_kwh", 0.0)),
+                include_wtt=1 if comparison_result.get("include_wtt", True) else 0,
+                include_td_loss=1 if comparison_result.get("include_td_loss", False) else 0,
+                baseline_label=str(comparison_result.get("baseline_label", "")),
+                request_json=json.dumps(request_params),
+                payload_json=json.dumps(comparison_result),
+            )
         )
-        cid = int(cur.lastrowid)
+        cid = int(res.inserted_primary_key[0])
     return {"id": cid, "title": title.strip(), "created_at": created_at}
 
 
 def list_comparisons(user_id: int, database_url: str | None = None) -> list[dict[str, Any]]:
-    with get_conn(database_url) as conn:
+    t = saved_comparisons_table
+    engine = get_engine(database_url)
+    with engine.connect() as conn:
         rows = conn.execute(
-            """
-            SELECT id, title, created_at, segment, annual_km, driving_profile,
-                   grid_gco2_per_kwh, include_wtt, include_td_loss, baseline_label
-            FROM saved_comparisons WHERE user_id = ? ORDER BY created_at DESC, id DESC
-            """,
-            (user_id,),
-        ).fetchall()
+            select(
+                t.c.id,
+                t.c.title,
+                t.c.created_at,
+                t.c.segment,
+                t.c.annual_km,
+                t.c.driving_profile,
+                t.c.grid_gco2_per_kwh,
+                t.c.include_wtt,
+                t.c.include_td_loss,
+                t.c.baseline_label,
+            )
+            .where(t.c.user_id == user_id)
+            .order_by(t.c.created_at.desc(), t.c.id.desc())
+        ).mappings().all()
     return [
         {
             **dict(r),
@@ -289,11 +362,12 @@ def list_comparisons(user_id: int, database_url: str | None = None) -> list[dict
 def get_comparison(
     user_id: int, comparison_id: int, database_url: str | None = None
 ) -> dict[str, Any] | None:
-    with get_conn(database_url) as conn:
+    t = saved_comparisons_table
+    engine = get_engine(database_url)
+    with engine.connect() as conn:
         row = conn.execute(
-            "SELECT * FROM saved_comparisons WHERE id = ? AND user_id = ?",
-            (comparison_id, user_id),
-        ).fetchone()
+            select(t).where(t.c.id == comparison_id, t.c.user_id == user_id)
+        ).mappings().first()
     if not row:
         return None
     d = dict(row)
@@ -305,24 +379,30 @@ def get_comparison(
 
 
 def delete_comparison(user_id: int, comparison_id: int, database_url: str | None = None) -> bool:
-    with get_conn(database_url) as conn:
-        cur = conn.execute(
-            "DELETE FROM saved_comparisons WHERE id = ? AND user_id = ?",
-            (comparison_id, user_id),
-        )
-    return cur.rowcount > 0
+    t = saved_comparisons_table
+    engine = get_engine(database_url)
+    with engine.begin() as conn:
+        res = conn.execute(delete(t).where(t.c.id == comparison_id, t.c.user_id == user_id))
+    return (res.rowcount or 0) > 0
 
 
 def get_audit_trends(user_id: int, database_url: str | None = None) -> list[dict[str, Any]]:
     """Return chronological fleet emissions trend points for the authenticated user."""
-    with get_conn(database_url) as conn:
+    t = saved_audits_table
+    engine = get_engine(database_url)
+    with engine.connect() as conn:
         rows = conn.execute(
-            """
-            SELECT id, title, created_at, total_vehicles, total_annual_co2_tonnes,
-                   total_annual_energy_cost_inr, total_ev_switch_saving_t_yr,
-                   grid_gco2_per_kwh
-            FROM saved_audits WHERE user_id = ? ORDER BY created_at ASC, id ASC
-            """,
-            (user_id,),
-        ).fetchall()
+            select(
+                t.c.id,
+                t.c.title,
+                t.c.created_at,
+                t.c.total_vehicles,
+                t.c.total_annual_co2_tonnes,
+                t.c.total_annual_energy_cost_inr,
+                t.c.total_ev_switch_saving_t_yr,
+                t.c.grid_gco2_per_kwh,
+            )
+            .where(t.c.user_id == user_id)
+            .order_by(t.c.created_at.asc(), t.c.id.asc())
+        ).mappings().all()
     return [dict(r) for r in rows]
