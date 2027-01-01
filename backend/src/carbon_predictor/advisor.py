@@ -394,6 +394,25 @@ def _parse_optional_float(val: object) -> tuple[float | None, str | None]:
     return num, None
 
 
+def _fmt_inr(amount: float) -> str:
+    """Format INR with Indian lakh/crore grouping (e.g. ₹53,75,963)."""
+    neg = amount < 0
+    s = str(int(round(abs(amount))))
+    if len(s) > 3:
+        last3 = s[-3:]
+        rest = s[:-3]
+        groups = []
+        while len(rest) > 2:
+            groups.insert(0, rest[-2:])
+            rest = rest[:-2]
+        if rest:
+            groups.insert(0, rest)
+        formatted = ",".join(groups) + "," + last3
+    else:
+        formatted = s
+    return f"{'-' if neg else ''}₹{formatted}"
+
+
 def _build_fleet_decision_brief(
     summary: dict[str, Any],
     audited_rows: list[dict[str, Any]],
@@ -410,7 +429,7 @@ def _build_fleet_decision_brief(
             f"Audited {summary['total_vehicles']} vehicles totaling {total_t:.2f} tCO₂/yr "
             f"(band {summary['total_annual_co2_low_tonnes']:.1f}–"
             f"{summary['total_annual_co2_high_tonnes']:.1f} tCO₂/yr) and "
-            f"₹{summary['total_annual_energy_cost_inr']:,.0f}/yr energy spend."
+            f"{_fmt_inr(summary['total_annual_energy_cost_inr'])}/yr energy spend."
         ),
         (
             f"Electrifying the top 5 candidates cuts {top5_t:.2f} tCO₂/yr "
@@ -447,7 +466,7 @@ def _build_fleet_decision_brief(
         "headline": (
             f"Replacing the top 5 emitters addresses {top5_t:.2f} tCO₂/yr "
             f"({share_pct:.0f}% of fleet footprint) and estimates "
-            f"₹{summary['total_ev_switch_saving_inr_yr']:,.0f}/yr net energy-cost delta "
+            f"{_fmt_inr(summary['total_ev_switch_saving_inr_yr'])}/yr net energy-cost delta "
             "across the fleet."
         ),
         "bullets": bullets,

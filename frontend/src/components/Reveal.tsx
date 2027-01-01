@@ -28,7 +28,7 @@ export function Reveal({
           obs.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.01, rootMargin: "120px 0px" }
     );
     obs.observe(el);
     return () => obs.disconnect();

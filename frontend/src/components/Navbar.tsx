@@ -151,18 +151,26 @@ export function Navbar() {
 
       {/* Compact mobile / tablet navigation */}
       <nav
-        className={`flex lg:hidden items-center gap-1 overflow-x-auto border-t px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+        className={`grid grid-cols-6 gap-0.5 sm:flex sm:items-center sm:gap-1 lg:hidden border-t px-2 sm:px-4 py-1.5 sm:py-2 ${
           isHome ? "border-white/10" : "border-line"
         }`}
       >
         {NAV_ITEMS.map((item) => {
           const active =
             item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          const mobileLabel =
+            item.href === "/model-card"
+              ? "Model"
+              : item.href === "/fleet"
+              ? "Fleet"
+              : item.href === "/history"
+              ? "Saved"
+              : item.label;
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium ${
+              className={`whitespace-nowrap text-center rounded-md px-1 sm:px-2.5 py-1.5 sm:py-1 text-[10px] sm:text-xs font-medium ${
                 isHome
                   ? active
                     ? "bg-emerald-500/20 text-emerald-200"
@@ -172,7 +180,8 @@ export function Navbar() {
                   : "text-slate-600"
               }`}
             >
-              {item.label}
+              <span className="sm:hidden">{mobileLabel}</span>
+              <span className="hidden sm:inline">{item.label}</span>
             </Link>
           );
         })}

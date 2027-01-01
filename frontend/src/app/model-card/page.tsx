@@ -73,8 +73,14 @@ export default function ModelCardPage() {
           Model Card &amp; Validation Benchmarks
         </h1>
         <p className="text-sm text-slate-600 max-w-3xl">
-          Data source: <span className="font-medium text-slate-900">{info.data_source_label}</span>{" "}
-          · Split: <span className="font-medium text-slate-900">{info.split_strategy}</span>
+          Data source:{" "}
+          <span className="font-medium text-slate-900">{info.data_source_label}</span> (
+          <span className="font-mono font-medium text-slate-900">
+            {info.total_rows.toLocaleString("en-IN")}
+          </span>{" "}
+          rows · {info.train_rows.toLocaleString("en-IN")} train /{" "}
+          {info.test_rows.toLocaleString("en-IN")} test) · Split:{" "}
+          <span className="font-medium text-slate-900">{info.split_strategy}</span>
         </p>
       </div>
 
