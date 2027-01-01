@@ -15,29 +15,29 @@ flowchart TB
         UI_FLT["/fleet — Fleet CSV Auditor & PDF Export"]
         UI_HIS["/history — Optional Signed-In Workspace"]
         UI_MC["/model-card — Live Metrics & Benchmarks"]
-        PROXY["/api/[...path]/route.ts\n(Runtime Node Proxy)"]
+        PROXY["/api/[...path]/route.ts<br/>Runtime Node Proxy"]
     end
 
     subgraph Backend["Backend API (FastAPI + Pydantic)"]
-        API["api/main.py\n(REST, CORS, Origin CSRF, Latency Header)"]
-        AUTH["auth.py\n(bcrypt + Signed JWT HttpOnly Cookie)"]
-        DB["db.py\n(SQLAlchemy — SQLite local / Postgres prod)"]
-        PDF["reports.py\n(Vector PDF via ReportLab)"]
+        API["api/main.py<br/>REST, CORS, CSRF, Latency"]
+        AUTH["auth.py<br/>bcrypt + HttpOnly JWT"]
+        DB["db.py<br/>SQLite local / Postgres prod"]
+        PDF["reports.py<br/>ReportLab Vector PDF"]
     end
 
-    subgraph Core["Estimation & Decision Engine (src/carbon_predictor)"]
-        ROUTER["predict.py\n(CarbonEstimator Router)"]
-        PHY["physics.py\n(Stoichiometry + Anomaly Check + CEA Grid)"]
-        ML["train.py / features.py\n(GroupKFold CV + CQR ~90% Intervals)"]
-        SHAP["explain.py\n(Cached TreeExplainer + Grouped OHE)"]
-        DRIFT["drift.py\n(SciPy KS-test / PSI Domain Check)"]
-        ADV["advisor.py\n(Catalog, Break-Even, Fleet Ranker, Briefs)"]
+    subgraph Core["Estimation & Decision Engine"]
+        ROUTER["predict.py<br/>CarbonEstimator Router"]
+        PHY["physics.py<br/>Stoichiometry, Anomalies, Grid"]
+        ML["train.py / features.py<br/>GroupKFold CV + CQR 90%"]
+        SHAP["explain.py<br/>Cached Grouped SHAP"]
+        DRIFT["drift.py<br/>SciPy KS-test / PSI"]
+        ADV["advisor.py<br/>Catalog, Break-Even, Auditor"]
     end
 
     subgraph Data["Data & Factor Layer"]
-        NRCAN["NRCan 2015–2024 CSV\n(10,060 real 4W records — proxy)"]
-        CAT["india_reference_vehicles.csv\n(Curated Indian mileage presets)"]
-        FACTORS["config/india_factors.yaml\n(CEA FY25–26, IPCC, India GHG Program)"]
+        NRCAN["NRCan 2015–2024 CSV<br/>10,060 real 4W records"]
+        CAT["india_reference_vehicles.csv<br/>57 curated Indian presets"]
+        FACTORS["config/india_factors.yaml<br/>CEA FY25–26, IPCC, India GHG"]
     end
 
     Client --> PROXY --> API
@@ -113,7 +113,19 @@ Every prediction request is routed through the simplest, most defensible method:
 
 ---
 
-## 6. Cloud Production & Scaling Roadmap
+## 6. Failure Modes & Mitigations
+
+| Risk / Failure Mode | Mitigation in Code |
+|---|---|
+| **Dirty fleet CSV** (bad fuel, `inf`, `cyl=1`, duplicate IDs) | Alias normalization + row-level skip with concise Pydantic messages (batch never crashes with 422/500) |
+| **E20 cost inversion** (unseen category back-solve) | Predicts Petrol baseline, scales CO₂ by net-fossil ratio (`1.85/2.31`), prices fuel consistently |
+| **Unseen / extreme vehicle specs** | Numeric P1–P99 + categorical OOD checks (`known_categories` fit strictly on `X_train`) |
+| **Cross-user access / CSRF** | User-scoped SQLAlchemy queries (`404` on foreign IDs) + Origin check on cookie mutations |
+| **Standalone Next.js env baking** | Runtime Node Route Handler proxy (`/api/[...path]`) forwarding `Set-Cookie` cleanly |
+
+---
+
+## 7. Cloud Production & Scaling Roadmap
 
 | Stage | Target | Architecture |
 |---|---|---|

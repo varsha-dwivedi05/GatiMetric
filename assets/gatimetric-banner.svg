@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07130e"/>
+      <stop offset="55%" stop-color="#0b241b"/>
+      <stop offset="100%" stop-color="#0d2f28"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="18%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="84%" cy="52%" r="45%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow2)"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="19.5" fill="none" stroke="rgba(52,211,153,0.22)"/>
+
+  <!-- Animated energy stream wave -->
+  <path d="M 60 278 C 280 250, 440 296, 680 264 S 980 240, 1140 268" fill="none" stroke="url(#accent)" stroke-opacity="0.25" stroke-width="2"/>
+  <circle r="4.5" fill="#34d399">
+    <animateMotion dur="5.5s" repeatCount="indefinite" path="M 60 278 C 280 250, 440 296, 680 264 S 980 240, 1140 268"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="5.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="#5eead4">
+    <animateMotion dur="5.5s" begin="2.7s" repeatCount="indefinite" path="M 60 278 C 280 250, 440 296, 680 264 S 980 240, 1140 268"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="5.5s" begin="2.7s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Left geometric logo mark -->
+  <g transform="translate(72, 74)">
+    <rect width="46" height="46" rx="12" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.45)"/>
+    <path d="M14 30 L21 15 L29 25 L34 17" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="17" r="3" fill="#a7f3d0">
+      <animate attributeName="r" values="2.5;4.2;2.5" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Title & subtitle -->
+  <text x="134" y="109" fill="#ffffff" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">
+    Gati<tspan fill="#34d399">Metric</tspan>
+  </text>
+
+  <text x="72" y="168" fill="#e2e8f0" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">
+    Know what a vehicle really emits before you buy or switch.
+  </text>
+  <text x="72" y="204" fill="#94a3b8" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15.5">
+    Direct fuel math · Spec-only ML with 90% range · India CEA FY 2025–26 power-grid factor · Fleet PDF auditor
+  </text>
+
+  <!-- Pill badges row -->
+  <g transform="translate(72, 228)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="136" height="28" rx="14" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.35)"/>
+    <text x="68" y="18" text-anchor="middle" fill="#a7f3d0">675 gCO₂/kWh</text>
+
+    <rect x="148" y="0" width="144" height="28" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
+    <text x="220" y="18" text-anchor="middle" fill="#e2e8f0">10,060 Real Cars</text>
+
+    <rect x="304" y="0" width="138" height="28" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
+    <text x="373" y="18" text-anchor="middle" fill="#e2e8f0">57 India Presets</text>
+
+    <rect x="454" y="0" width="116" height="28" rx="14" fill="rgba(45,212,191,0.14)" stroke="rgba(45,212,191,0.35)"/>
+    <text x="512" y="18" text-anchor="middle" fill="#99f6e4">29/29 Tests</text>
+  </g>
+
+  <!-- Right animated telemetry ring -->
+  <g transform="translate(990, 148)">
+    <circle r="86" fill="rgba(7,19,14,0.65)" stroke="rgba(255,255,255,0.10)" stroke-width="10"/>
+    <circle r="86" fill="none" stroke="url(#accent)" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="380 540" transform="rotate(-130)">
+      <animateTransform attributeName="transform" type="rotate" values="-130 0 0; -95 0 0; -130 0 0" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="102" fill="none" stroke="rgba(52,211,153,0.18)" stroke-width="1.5" stroke-dasharray="6 8">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="28s" repeatCount="indefinite"/>
+    </circle>
+    <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="38" font-weight="800">90.4%</text>
+    <text x="0" y="20" text-anchor="middle" fill="#6ee7b7" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.2">INTERVAL HIT</text>
+    <text x="0" y="38" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">R² 0.995 physics</text>
+  </g>
+</svg>
