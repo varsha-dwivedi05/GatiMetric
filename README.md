@@ -15,6 +15,8 @@
 </p>
 
 <p align="center">
+  <a href="https://gati-metric.vercel.app"><b>Live App</b></a> ·
+  <a href="https://gatimetric-api.onrender.com/docs">API Docs</a> ·
   <a href="#features">Features</a> ·
   <a href="#benchmarks--visuals">Benchmarks</a> ·
   <a href="#data-sources">Data Sources</a> ·
