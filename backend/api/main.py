@@ -8,6 +8,7 @@ import os
 import re
 import sqlite3
 import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -82,6 +83,22 @@ _estimator: CarbonEstimator | None = None
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
+def _is_synthetic_guard_enabled() -> bool:
+    require_real = os.getenv("REQUIRE_REAL_DATA", "").strip().lower() in ("1", "true", "yes")
+    is_prod = os.getenv("APP_ENV", "").strip().lower() in ("prod", "production")
+    allow_synth = os.getenv("ALLOW_SYNTHETIC_MODEL", "").strip().lower() in ("1", "true", "yes")
+    return require_real or (is_prod and not allow_synth)
+
+
+def validate_loaded_model_source(metadata: dict[str, Any]) -> None:
+    """Refuse unintended synthetic_fallback artifacts in production."""
+    if _is_synthetic_guard_enabled() and metadata.get("data_source") == "synthetic_fallback":
+        raise RuntimeError(
+            "Production startup guard refused synthetic_fallback model. "
+            "Train on real NRCan data or set ALLOW_SYNTHETIC_MODEL=true explicitly."
+        )
+
+
 def get_estimator() -> CarbonEstimator:
     global _estimator
     if _estimator is None:
@@ -90,17 +107,23 @@ def get_estimator() -> CarbonEstimator:
                 status_code=503,
                 detail="Model artifacts missing. Run `python -m carbon_predictor.train` first.",
             )
-        _estimator = CarbonEstimator(MODEL_BUNDLE_PATH, METADATA_PATH)
+        est = CarbonEstimator(MODEL_BUNDLE_PATH, METADATA_PATH)
+        validate_loaded_model_source(est.metadata)
+        _estimator = est
     return _estimator
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
-    logger.info("Initialized SQLite workspace database.")
+    logger.info("Initialized SQLAlchemy workspace database.")
     try:
-        get_estimator()
-        logger.info("Loaded CarbonEstimator bundle and cached SHAP TreeExplainer.")
+        est = get_estimator()
+        logger.info(
+            "Loaded CarbonEstimator (%s, data_source=%s) and cached SHAP TreeExplainer.",
+            est.model_name,
+            est.metadata.get("data_source", "unknown"),
+        )
     except HTTPException:
         logger.warning(
             "Model bundle not present at startup; /predict will return 503 until trained."
@@ -133,8 +156,46 @@ app.add_middleware(
 )
 
 
+# Lightweight pure-Python per-IP sliding-window rate limiter (no Redis required).
+_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+_RATE_LIMIT_RULES: list[tuple[str, int, int]] = [
+    ("/auth/", 20, 60),
+    ("/audit", 15, 60),
+    ("/predict", 60, 60),
+    ("/compare", 60, 60),
+]
+
+
+def reset_rate_limiter() -> None:
+    _RATE_BUCKETS.clear()
+
+
 @app.middleware("http")
-async def add_latency_header(request: Request, call_next):
+async def rate_limit_and_latency(request: Request, call_next):
+    enabled = os.getenv("RATE_LIMIT_ENABLED", "true").strip().lower() not in ("0", "false", "no")
+    path = request.url.path
+    if enabled and request.method != "OPTIONS":
+        for prefix, limit, window_s in _RATE_LIMIT_RULES:
+            if path.startswith(prefix):
+                client_ip = (
+                    request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+                    or (request.client.host if request.client else "unknown")
+                )
+                key = f"{client_ip}:{prefix}"
+                now = time.monotonic()
+                bucket = _RATE_BUCKETS[key]
+                while bucket and now - bucket[0] > window_s:
+                    bucket.popleft()
+                if len(bucket) >= limit:
+                    retry_after = max(1, int(window_s - (now - bucket[0])))
+                    return JSONResponse(
+                        status_code=429,
+                        content={"detail": "Too many requests. Please slow down and try again."},
+                        headers={"Retry-After": str(retry_after)},
+                    )
+                bucket.append(now)
+                break
+
     t0 = time.perf_counter()
     response = await call_next(request)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
@@ -168,6 +229,12 @@ def _safe_filename(raw: str) -> str:
 @app.get("/health")
 def health() -> dict[str, Any]:
     loaded = MODEL_BUNDLE_PATH.exists() and METADATA_PATH.exists()
+    data_source = "missing"
+    if loaded:
+        try:
+            data_source = str(get_estimator().metadata.get("data_source", "unknown"))
+        except Exception:
+            data_source = "unavailable"
     factors = load_india_factors()
     grid_cfg = factors["grid_intensity_gco2_per_kwh"]
     default_key = grid_cfg["default_preset"]
@@ -175,6 +242,7 @@ def health() -> dict[str, Any]:
         "status": "ok",
         "brand": "GatiMetric",
         "model_ready": loaded,
+        "data_source": data_source,
         "database_ready": True,
         "version": "2.0.0",
         "default_grid_preset": default_key,

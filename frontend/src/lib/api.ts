@@ -111,6 +111,8 @@ export interface PredictionResponse {
   anomaly_message: string | null;
   ood_warning: boolean;
   ood_details: string[];
+  slice_reliability_level?: "ok" | "caution" | "low" | null;
+  slice_reliability_note?: string | null;
   caveats: string[];
   factor_source: string | null;
   top_drivers: DriverContribution[];

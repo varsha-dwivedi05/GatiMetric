@@ -718,6 +718,32 @@ export default function EstimatePage() {
                 </div>
               )}
 
+              {result.slice_reliability_note && (
+                <div
+                  className={`rounded-xl border p-4 flex gap-3 text-xs ${
+                    result.slice_reliability_level === "low"
+                      ? "border-orange-300 bg-orange-50 text-orange-950"
+                      : "border-sky-200 bg-sky-50 text-sky-950"
+                  }`}
+                >
+                  <Info
+                    className={`h-4 w-4 shrink-0 mt-0.5 ${
+                      result.slice_reliability_level === "low"
+                        ? "text-orange-600"
+                        : "text-sky-600"
+                    }`}
+                  />
+                  <div>
+                    <p className="font-semibold">
+                      {result.slice_reliability_level === "low"
+                        ? "Lower Slice Reliability"
+                        : "Moderate Slice Reliability"}
+                    </p>
+                    <p className="mt-0.5">{result.slice_reliability_note}</p>
+                  </div>
+                </div>
+              )}
+
               {/* Primary KPI Card */}
               <div className="card p-6 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">

@@ -20,7 +20,7 @@ flowchart TB
 
     subgraph Backend["Backend API (FastAPI + Pydantic)"]
         API["api/main.py<br/>REST, CORS, CSRF, Latency"]
-        AUTH["auth.py<br/>bcrypt + HttpOnly JWT"]
+        AUTH["auth.py<br/>scrypt + HttpOnly JWT"]
         DB["db.py<br/>SQLite local / Postgres prod"]
         PDF["reports.py<br/>ReportLab Vector PDF"]
     end
@@ -105,7 +105,8 @@ Every prediction request is routed through the simplest, most defensible method:
 ## 5. Auth, Persistence, Reports & Security
 
 - **Guest-first access:** Core estimation, buyer comparison, and fleet auditing work without login.
-- **Optional Workspace Accounts:** `bcrypt` password hashing + signed JWT stored in `HttpOnly; SameSite=Lax` cookie (`COOKIE_SECURE=true` behind HTTPS) + Origin check on cookie-authenticated mutations.
+- **Optional Workspace Accounts:** Stdlib memory-hard **`scrypt`** password hashing (`N=16384, r=8, p=1`, 16-byte random salt) + signed HS256 JWT stored in `HttpOnly; SameSite=Lax` cookie (`COOKIE_SECURE=true` behind HTTPS) + Origin check on cookie-authenticated mutations.
+- **Production Guard & Rate Limiting:** `APP_ENV=production` / `REQUIRE_REAL_DATA=true` refuses `synthetic_fallback` artifacts unless `ALLOW_SYNTHETIC_MODEL=true`. Pure-Python sliding-window per-IP rate limiting protects `/auth/*`, `/audit`, `/predict`, and `/compare` (`429` + `Retry-After`).
 - **Database:** SQLAlchemy (`DATABASE_URL` env var). Uses SQLite locally (`backend/artifacts/gatimetric.db`) and swaps cleanly to PostgreSQL in production.
 - **Cross-user isolation:** All `/saved/*` queries scope strictly by `user_id`, returning `404` on foreign IDs to avoid enumeration.
 - **PDF Reports:** Pure-Python vector PDF generation via `reportlab` (no GTK/WeasyPrint DLL dependencies).

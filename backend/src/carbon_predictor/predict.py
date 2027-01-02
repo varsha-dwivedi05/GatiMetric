@@ -114,6 +114,53 @@ class CarbonEstimator:
             ),
         }
 
+    def _assess_slice_reliability(
+        self, fuel_type: str, vehicle_class: str
+    ) -> tuple[str | None, str | None]:
+        """Return honest per-fuel/class reliability rating from held-out test slices."""
+        lookup_fuel = "Petrol" if fuel_type == "Petrol (E20)" else fuel_type
+        fuel_map = {row["group"]: row for row in self.metadata.get("slice_metrics_by_fuel", [])}
+        class_map = {row["group"]: row for row in self.metadata.get("slice_metrics_by_class", [])}
+        notes: list[str] = []
+        level = "ok"
+
+        f_slice = fuel_map.get(lookup_fuel)
+        if f_slice:
+            r2, rmse, n = float(f_slice["r2"]), float(f_slice["rmse"]), int(f_slice["count"])
+            if r2 < 0.65 or n < 60:
+                level = "low"
+                notes.append(
+                    f"Lower reliability on {lookup_fuel} (test n={n}, R²={r2:.2f}, "
+                    f"RMSE={rmse:.1f} g/km) — enter measured mileage if available."
+                )
+            elif r2 < 0.80 or rmse > 25.0:
+                level = "caution"
+                notes.append(
+                    f"Moderate reliability on {lookup_fuel} (test n={n}, R²={r2:.2f}, "
+                    f"RMSE={rmse:.1f} g/km)."
+                )
+
+        c_slice = class_map.get(vehicle_class)
+        if c_slice:
+            r2, rmse, n = float(c_slice["r2"]), float(c_slice["rmse"]), int(c_slice["count"])
+            if r2 < 0.60 or rmse > 35.0:
+                level = "low"
+                notes.append(
+                    f"High error variance on {vehicle_class} (test n={n}, R²={r2:.2f}, "
+                    f"RMSE={rmse:.1f} g/km)."
+                )
+            elif r2 < 0.72 or rmse > 28.0:
+                if level == "ok":
+                    level = "caution"
+                notes.append(
+                    f"Higher variance on {vehicle_class} (test n={n}, R²={r2:.2f}, "
+                    f"RMSE={rmse:.1f} g/km)."
+                )
+
+        if not notes:
+            return "ok", None
+        return level, " ".join(notes)
+
     def predict(
         self,
         spec: VehicleSpecInput,
@@ -136,6 +183,8 @@ class CarbonEstimator:
         )
         ood_flag = False
         ood_details: list[str] = []
+        slice_level: str | None = None
+        slice_note: str | None = None
         caveats: list[str] = []
         factor_source: str | None = None
         drivers = []
@@ -366,6 +415,7 @@ class CarbonEstimator:
                 )
 
             mode = "ml_spec"
+            slice_level, slice_note = self._assess_slice_reliability(spec.fuel_type, canon_class)
             if include_explanations:
                 drivers = explain_single_prediction(
                     self.point_model,
@@ -403,6 +453,8 @@ class CarbonEstimator:
             anomaly_message=anomaly_msg,
             ood_warning=ood_flag,
             ood_details=ood_details,
+            slice_reliability_level=slice_level,  # type: ignore[arg-type]
+            slice_reliability_note=slice_note,
             caveats=caveats,
             factor_source=factor_source,
             top_drivers=drivers,

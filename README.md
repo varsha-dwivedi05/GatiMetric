@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Next.js_14-Frontend-0f172a?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 14" />
   <img src="https://img.shields.io/badge/scikit--learn_%7C_LightGBM-ML-0f766e?style=for-the-badge" alt="ML Stack" />
-  <img src="https://img.shields.io/badge/Tests-29%20Passing-16a34a?style=for-the-badge" alt="29 Passing Tests" />
+  <img src="https://img.shields.io/badge/Tests-33%20Passing-16a34a?style=for-the-badge" alt="33 Passing Tests" />
 </p>
 
 <p align="center">
@@ -64,7 +64,7 @@ Most "carbon predictor" tools ask for fuel mileage and throw it into an ML model
 | **Single Vehicle Estimator** | Instant gCO₂/km, yearly ₹ bill, 90% uncertainty band & top feature drivers |
 | **Buyer Break-Even Advisor** | Auto-updating sliders, 8-year CO₂ & TCO curves, plain-English decision summary |
 | **Fleet / ESG CSV Auditor** | Handles messy rows without crashing, flags anomalies, checks domain drift & exports PDF/CSV |
-| **Optional Workspace** | Guest mode works immediately; sign in (`bcrypt` + JWT cookie) to save audits & track trends |
+| **Optional Workspace** | Guest mode works immediately; sign in (`scrypt` + JWT cookie) to save audits & track trends |
 | **Live Model Card** | Accuracy scores, slice errors, global SHAP drivers & known limitations inside the app |
 
 ---
@@ -146,9 +146,10 @@ $env:PYTHONPATH = "src;."
 
 ## Limitations & Next Steps
 
-- **4W proxy scope:** Spec-only ML uses NRCan `2015–2024` (North American test cycles) solely when mileage is blank; non-4W classes use 2015 India GHG Program factors.
+- **4W proxy scope:** Spec-only ML uses NRCan `2015–2024` (North American test cycles) solely when mileage is blank; non-4W classes use 2015 India GHG Program factors. Per-fuel reliability varies (e.g. `Diesel n=49, R²=0.51` vs `Petrol n=1,016, R²=0.87`) and is flagged live in `/predict` and `/model-card`.
 - **Grid boundary:** CEA busbar factors (`675 gCO₂/kWh`) exclude upstream coal mining/rail WTT (disclosed in the app with an optional ~15% grid-loss toggle).
-- **Production roadmap:** PostgreSQL + Alembic migrations, async CSV worker queue, and calibration on licensed Indian ARAI / telematics logs.
+- **License & safety:** Released under the [MIT License](LICENSE). Includes a production startup guard (`REQUIRE_REAL_DATA=true` / `APP_ENV=production`) refusing unintended synthetic artifacts, plus per-IP sliding-window rate limiting on public endpoints.
+- **Directional sanity check:** `backend/scripts/indian_sanity_check.py` quantifies cross-market domain shift across `28` curated Indian 4W specs (diagnostic only — not formal ARAI validation): NRCan **over-predicts by `+37.4 g/km` mean bias** (`Petrol +26.9`, `Diesel +28.4`, `CNG +63.9`, `Hybrid +63.5`; `35.7%` band hit rate), confirming why direct Indian mileage input and OOD warnings matter.
 
 For the system diagram, routing math, failure-mode handling, and security design, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 

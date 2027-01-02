@@ -271,19 +271,35 @@ export default function ModelCardPage() {
                 <tr>
                   <th className="px-3 py-2.5 text-left">Fuel</th>
                   <th className="px-3 py-2.5 text-right">n</th>
-                  <th className="px-3 py-2.5 text-right">MAE</th>
                   <th className="px-3 py-2.5 text-right">RMSE</th>
+                  <th className="px-3 py-2.5 text-right">R²</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line font-mono tabular-nums">
-                {info.slice_metrics_by_fuel.map((s) => (
-                  <tr key={s.group}>
-                    <td className="px-3 py-2.5 font-sans font-medium text-slate-900">{s.group}</td>
-                    <td className="px-3 py-2.5 text-right text-slate-500">{s.count}</td>
-                    <td className="px-3 py-2.5 text-right">{s.mae.toFixed(1)}</td>
-                    <td className="px-3 py-2.5 text-right">{s.rmse.toFixed(1)}</td>
-                  </tr>
-                ))}
+                {info.slice_metrics_by_fuel.map((s) => {
+                  const low = s.r2 < 0.65 || s.count < 60;
+                  const caution = !low && (s.r2 < 0.8 || s.rmse > 25);
+                  return (
+                    <tr key={s.group} className={low ? "bg-orange-50/60" : ""}>
+                      <td className="px-3 py-2.5 font-sans font-medium text-slate-900">
+                        {s.group}
+                        {low && (
+                          <span className="ml-1.5 rounded bg-orange-100 px-1.5 py-0.5 text-[9px] font-semibold text-orange-800">
+                            Limited
+                          </span>
+                        )}
+                        {caution && (
+                          <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-semibold text-amber-800">
+                            Caution
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-slate-500">{s.count}</td>
+                      <td className="px-3 py-2.5 text-right">{s.rmse.toFixed(1)}</td>
+                      <td className="px-3 py-2.5 text-right">{s.r2.toFixed(2)}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -299,19 +315,29 @@ export default function ModelCardPage() {
                 <tr>
                   <th className="px-3 py-2.5 text-left">Class</th>
                   <th className="px-3 py-2.5 text-right">n</th>
-                  <th className="px-3 py-2.5 text-right">MAE</th>
                   <th className="px-3 py-2.5 text-right">RMSE</th>
+                  <th className="px-3 py-2.5 text-right">R²</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line font-mono tabular-nums">
-                {(info.slice_metrics_by_class ?? []).map((s) => (
-                  <tr key={s.group}>
-                    <td className="px-3 py-2.5 font-sans font-medium text-slate-900">{s.group}</td>
-                    <td className="px-3 py-2.5 text-right text-slate-500">{s.count}</td>
-                    <td className="px-3 py-2.5 text-right">{s.mae.toFixed(1)}</td>
-                    <td className="px-3 py-2.5 text-right">{s.rmse.toFixed(1)}</td>
-                  </tr>
-                ))}
+                {(info.slice_metrics_by_class ?? []).map((s) => {
+                  const low = s.r2 < 0.6 || s.rmse > 35;
+                  return (
+                    <tr key={s.group} className={low ? "bg-orange-50/60" : ""}>
+                      <td className="px-3 py-2.5 font-sans font-medium text-slate-900">
+                        {s.group}
+                        {low && (
+                          <span className="ml-1.5 rounded bg-orange-100 px-1.5 py-0.5 text-[9px] font-semibold text-orange-800">
+                            Limited
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-slate-500">{s.count}</td>
+                      <td className="px-3 py-2.5 text-right">{s.rmse.toFixed(1)}</td>
+                      <td className="px-3 py-2.5 text-right">{s.r2.toFixed(2)}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
