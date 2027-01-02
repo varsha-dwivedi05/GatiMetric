@@ -50,6 +50,7 @@ from carbon_predictor.config import (
 )
 from carbon_predictor.db import (
     DuplicateEmailError,
+    check_db_ready,
     create_user,
     delete_audit,
     delete_comparison,
@@ -164,10 +165,48 @@ _RATE_LIMIT_RULES: list[tuple[str, int, int]] = [
     ("/predict", 60, 60),
     ("/compare", 60, 60),
 ]
+_MAX_RATE_BUCKETS = 4096
+_MAX_AUDIT_ROWS = 5000
+_MAX_AUDIT_COLS = 50
+_MAX_CELL_CHARS = 256
+_LAST_CLEANUP_TS = 0.0
 
 
 def reset_rate_limiter() -> None:
+    global _LAST_CLEANUP_TS
     _RATE_BUCKETS.clear()
+    _LAST_CLEANUP_TS = 0.0
+
+
+def _resolve_client_ip(request: Request) -> str:
+    """Trust X-Forwarded-For only from configured proxies (prevents IP spoofing)."""
+    direct_host = request.client.host if request.client else "unknown"
+    trust_all = os.getenv("TRUST_PROXY_HEADERS", "").strip().lower() in ("1", "true", "yes")
+    trusted_proxies = {
+        p.strip() for p in os.getenv("TRUSTED_PROXIES", "").split(",") if p.strip()
+    }
+    if trust_all or direct_host in trusted_proxies:
+        fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        if fwd:
+            return fwd
+    return direct_host
+
+
+def _evict_stale_buckets(now: float, max_window_s: int = 60) -> None:
+    global _LAST_CLEANUP_TS
+    if now - _LAST_CLEANUP_TS < 30.0 and len(_RATE_BUCKETS) < _MAX_RATE_BUCKETS:
+        return
+    _LAST_CLEANUP_TS = now
+    stale_keys = [
+        k for k, dq in _RATE_BUCKETS.items() if not dq or (now - dq[-1] > max_window_s)
+    ]
+    for k in stale_keys:
+        _RATE_BUCKETS.pop(k, None)
+    # Hard bound if flooded with unique IPs inside one window.
+    if len(_RATE_BUCKETS) > _MAX_RATE_BUCKETS:
+        overflow = len(_RATE_BUCKETS) - _MAX_RATE_BUCKETS
+        for k in list(_RATE_BUCKETS.keys())[:overflow]:
+            _RATE_BUCKETS.pop(k, None)
 
 
 @app.middleware("http")
@@ -177,12 +216,10 @@ async def rate_limit_and_latency(request: Request, call_next):
     if enabled and request.method != "OPTIONS":
         for prefix, limit, window_s in _RATE_LIMIT_RULES:
             if path.startswith(prefix):
-                client_ip = (
-                    request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-                    or (request.client.host if request.client else "unknown")
-                )
-                key = f"{client_ip}:{prefix}"
                 now = time.monotonic()
+                _evict_stale_buckets(now, window_s)
+                client_ip = _resolve_client_ip(request)
+                key = f"{client_ip}:{prefix}"
                 bucket = _RATE_BUCKETS[key]
                 while bucket and now - bucket[0] > window_s:
                     bucket.popleft()
@@ -229,25 +266,36 @@ def _safe_filename(raw: str) -> str:
 @app.get("/health")
 def health() -> dict[str, Any]:
     loaded = MODEL_BUNDLE_PATH.exists() and METADATA_PATH.exists()
+    model_ready = False
     data_source = "missing"
     if loaded:
         try:
             data_source = str(get_estimator().metadata.get("data_source", "unknown"))
+            model_ready = True
         except Exception:
             data_source = "unavailable"
+    db_ready = check_db_ready()
     factors = load_india_factors()
     grid_cfg = factors["grid_intensity_gco2_per_kwh"]
     default_key = grid_cfg["default_preset"]
     return {
-        "status": "ok",
+        "status": "ok" if (model_ready and db_ready) else "degraded",
         "brand": "GatiMetric",
-        "model_ready": loaded,
+        "model_ready": model_ready,
         "data_source": data_source,
-        "database_ready": True,
+        "database_ready": db_ready,
         "version": "2.0.0",
         "default_grid_preset": default_key,
         "default_grid_gco2_per_kwh": float(grid_cfg["presets"][default_key]["gco2_per_kwh"]),
     }
+
+
+@app.get("/ready")
+def ready() -> JSONResponse:
+    """Strict readiness probe returning 503 if model or DB is unavailable."""
+    h = health()
+    code = 200 if (h["model_ready"] and h["database_ready"]) else 503
+    return JSONResponse(status_code=code, content=h)
 
 
 @app.get("/factors")
@@ -360,6 +408,21 @@ async def audit_fleet(
         raise HTTPException(status_code=400, detail=f"Unable to parse CSV: {exc}") from exc
     if df.empty:
         raise HTTPException(status_code=400, detail="Uploaded CSV contains no rows.")
+    if len(df.columns) > _MAX_AUDIT_COLS:
+        raise HTTPException(
+            status_code=413, detail=f"CSV exceeds maximum column limit ({_MAX_AUDIT_COLS})."
+        )
+    if len(df) > _MAX_AUDIT_ROWS:
+        raise HTTPException(
+            status_code=413, detail=f"CSV exceeds maximum row limit ({_MAX_AUDIT_ROWS})."
+        )
+    for col in df.select_dtypes(include=["object"]).columns:
+        max_len = df[col].dropna().astype(str).str.len().max()
+        if pd.notna(max_len) and int(max_len) > _MAX_CELL_CHARS:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Column '{col}' contains a value exceeding {_MAX_CELL_CHARS} characters.",
+            )
     est = get_estimator()
     try:
         result = audit_fleet_csv(

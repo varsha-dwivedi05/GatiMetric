@@ -115,6 +115,8 @@ class PredictionResponse(BaseModel):
     ood_details: list[str] = Field(default_factory=list)
     slice_reliability_level: Literal["ok", "caution", "low"] | None = None
     slice_reliability_note: str | None = None
+    slice_fuel_sample_size: int | None = None
+    slice_class_sample_size: int | None = None
     caveats: list[str] = Field(default_factory=list)
     factor_source: str | None = None
     top_drivers: list[DriverContribution] = Field(default_factory=list)

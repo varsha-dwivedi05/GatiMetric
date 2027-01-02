@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+import uuid
 import warnings
 from datetime import UTC, datetime
 from pathlib import Path
@@ -161,7 +162,18 @@ def _fit_conformal_quantile_intervals(
     n = len(scores)
     q_level = min(1.0, (1.0 - alpha) * (1.0 + 1.0 / max(n, 1)))
     q_hat = float(np.quantile(scores, q_level))
-    return q_low_pipe, q_high_pipe, round(q_hat, 3)
+
+    # Group-level max-score calibration diagnostic (accounts for correlated trims per model).
+    group_q_hat = q_hat
+    if groups_train is not None:
+        cal_groups = groups_train.iloc[cal_idx].to_numpy()
+        g_df = pd.DataFrame({"group": cal_groups, "score": scores})
+        g_max = g_df.groupby("group")["score"].max().to_numpy()
+        if len(g_max) >= 5:
+            g_level = min(1.0, (1.0 - alpha) * (1.0 + 1.0 / len(g_max)))
+            group_q_hat = float(np.quantile(g_max, g_level))
+
+    return q_low_pipe, q_high_pipe, round(q_hat, 3), round(group_q_hat, 3)
 
 
 def _compute_training_quantiles(X_train: pd.DataFrame) -> dict[str, dict[str, float]]:
@@ -335,16 +347,39 @@ def train_and_evaluate(raw_path: Path = RAW_DATA_PATH) -> dict[str, Any]:
     test_metrics = _regression_metrics(y_test.to_numpy(), test_preds)
 
     # Fit CQR uncertainty interval models on training split only.
-    q_low_pipe, q_high_pipe, cqr_q_hat = _fit_conformal_quantile_intervals(
+    q_low_pipe, q_high_pipe, cqr_q_hat, group_cqr_q_hat = _fit_conformal_quantile_intervals(
         X_train, y_train, groups_train, alpha=0.10
     )
-    test_lo = np.clip(q_low_pipe.predict(X_test) - cqr_q_hat, 0.0, None)
-    test_hi = np.clip(q_high_pipe.predict(X_test) + cqr_q_hat, 0.0, None)
-    test_hi = np.maximum(test_hi, test_lo)
-    empirical_coverage = round(
-        float(np.mean((y_test.to_numpy() >= test_lo) & (y_test.to_numpy() <= test_hi))), 4
-    )
+    raw_test_lo = q_low_pipe.predict(X_test)
+    raw_test_hi = q_high_pipe.predict(X_test)
+    test_lo = np.clip(raw_test_lo - cqr_q_hat, 0.0, None)
+    test_hi = np.maximum(np.clip(raw_test_hi + cqr_q_hat, 0.0, None), test_lo)
+    y_test_arr = y_test.to_numpy()
+    covered_mask = (y_test_arr >= test_lo) & (y_test_arr <= test_hi)
+    empirical_coverage = round(float(np.mean(covered_mask)), 4)
     avg_interval_width = round(float(np.mean(test_hi - test_lo)), 2)
+
+    # Group-level max-score comparison diagnostic on untouched test split.
+    g_lo = np.clip(raw_test_lo - group_cqr_q_hat, 0.0, None)
+    g_hi = np.maximum(np.clip(raw_test_hi + group_cqr_q_hat, 0.0, None), g_lo)
+    group_coverage = round(float(np.mean((y_test_arr >= g_lo) & (y_test_arr <= g_hi))), 4)
+    group_width = round(float(np.mean(g_hi - g_lo)), 2)
+
+    def _slice_cov(col: str) -> dict[str, dict[str, float | int]]:
+        out: dict[str, dict[str, float | int]] = {}
+        for key, idx in df_test.groupby(col).groups.items():
+            pos = df_test.index.get_indexer(idx)
+            if len(pos) < 5:
+                continue
+            out[str(key)] = {
+                "count": int(len(pos)),
+                "row_cqr_coverage": round(float(np.mean(covered_mask[pos])), 4),
+                "avg_width_g_per_km": round(float(np.mean(test_hi[pos] - test_lo[pos])), 2),
+            }
+        return out
+
+    coverage_by_fuel = _slice_cov("fuel_type")
+    coverage_by_class = _slice_cov("vehicle_class")
 
     # Precompute global SHAP importance on a reproducible sample of X_train.
     global_shap = compute_global_shap(best_pipe, X_train, max_samples=500, seed=RANDOM_STATE)
@@ -359,12 +394,16 @@ def train_and_evaluate(raw_path: Path = RAW_DATA_PATH) -> dict[str, Any]:
     slice_by_fuel = _compute_slice_metrics(df_test, y_test.to_numpy(), test_preds, "fuel_type")
     slice_by_class = _compute_slice_metrics(df_test, y_test.to_numpy(), test_preds, "vehicle_class")
 
-    # Save artifacts cleanly.
+    # Save artifacts cleanly with a shared artifact_id for strict consistency checks.
+    artifact_id = uuid.uuid4().hex[:16]
     bundle = {
+        "artifact_id": artifact_id,
+        "sklearn_version": sklearn.__version__,
         "point_model": best_pipe,
         "q_low_model": q_low_pipe,
         "q_high_model": q_high_pipe,
         "cqr_q_hat": cqr_q_hat,
+        "group_cqr_q_hat": group_cqr_q_hat,
         "model_name": best_name,
         "feature_cols": RAW_SPEC_INPUT_COLS,
     }
@@ -394,6 +433,7 @@ def train_and_evaluate(raw_path: Path = RAW_DATA_PATH) -> dict[str, Any]:
     }
 
     metadata: dict[str, Any] = {
+        "artifact_id": artifact_id,
         "model_name": best_name,
         "lightgbm_available": HAS_LIGHTGBM,
         "data_source": data_source,
@@ -415,6 +455,15 @@ def train_and_evaluate(raw_path: Path = RAW_DATA_PATH) -> dict[str, Any]:
             "empirical_test_coverage": empirical_coverage,
             "avg_interval_width_g_per_km": avg_interval_width,
             "cqr_q_hat": cqr_q_hat,
+            "group_level_q_hat": group_cqr_q_hat,
+            "group_level_test_coverage": group_coverage,
+            "group_level_avg_width_g_per_km": group_width,
+            "coverage_by_fuel": coverage_by_fuel,
+            "coverage_by_class": coverage_by_class,
+            "scope_note": (
+                "Coverage measured on NRCan Canadian test split only — NOT guaranteed "
+                "90% coverage for Indian-market vehicles."
+            ),
         },
         "cv_results": cv_results,
         "global_shap_importance": global_shap,

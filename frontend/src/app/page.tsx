@@ -73,8 +73,8 @@ export default function HomePage() {
                   <p className="text-xs text-slate-400">Indian vehicle presets</p>
                 </div>
                 <div className="space-y-0.5">
-                  <p className="font-mono text-2xl font-bold text-white tabular-nums">~90%</p>
-                  <p className="text-xs text-slate-400">Expected range accuracy</p>
+                  <p className="font-mono text-2xl font-bold text-white tabular-nums">6</p>
+                  <p className="text-xs text-slate-400">Fuel types compared</p>
                 </div>
               </div>
             </div>
@@ -390,7 +390,7 @@ export default function HomePage() {
                     and body type — and shows a realistic range instead of a single guess.
                   </p>
                   <p className="rounded-lg bg-white border border-line px-3 py-2 font-mono text-xs text-slate-700">
-                    Example: 1.5L SUV (no mileage) → <span className="font-semibold text-slate-900">point + ~90% range</span>
+                    Example: 1.5L SUV (no mileage) → <span className="font-semibold text-slate-900">estimate + likely range</span>
                   </p>
                 </div>
 

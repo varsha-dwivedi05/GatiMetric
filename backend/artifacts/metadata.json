@@ -1,4 +1,5 @@
 {
+  "artifact_id": "b87836d2d6ad4d6c",
   "model_name": "HistGradientBoosting",
   "lightgbm_available": true,
   "data_source": "nrcan_co2_canada",
@@ -24,7 +25,105 @@
     "target_coverage": 0.9,
     "empirical_test_coverage": 0.9038,
     "avg_interval_width_g_per_km": 69.48,
-    "cqr_q_hat": 7.978
+    "cqr_q_hat": 7.978,
+    "group_level_q_hat": 17.091,
+    "group_level_test_coverage": 0.9403,
+    "group_level_avg_width_g_per_km": 87.71,
+    "coverage_by_fuel": {
+      "Diesel": {
+        "count": 49,
+        "row_cqr_coverage": 0.9388,
+        "avg_width_g_per_km": 73.05
+      },
+      "E85": {
+        "count": 70,
+        "row_cqr_coverage": 0.9571,
+        "avg_width_g_per_km": 62.63
+      },
+      "Petrol": {
+        "count": 1016,
+        "row_cqr_coverage": 0.9134,
+        "avg_width_g_per_km": 65.45
+      },
+      "Premium Petrol": {
+        "count": 893,
+        "row_cqr_coverage": 0.8869,
+        "avg_width_g_per_km": 74.41
+      }
+    },
+    "coverage_by_class": {
+      "Compact": {
+        "count": 266,
+        "row_cqr_coverage": 0.9398,
+        "avg_width_g_per_km": 66.79
+      },
+      "Full-size": {
+        "count": 116,
+        "row_cqr_coverage": 0.8707,
+        "avg_width_g_per_km": 63.94
+      },
+      "Mid-size": {
+        "count": 306,
+        "row_cqr_coverage": 0.9608,
+        "avg_width_g_per_km": 72.34
+      },
+      "Minicompact": {
+        "count": 74,
+        "row_cqr_coverage": 0.9865,
+        "avg_width_g_per_km": 65.81
+      },
+      "Minivan": {
+        "count": 22,
+        "row_cqr_coverage": 0.8636,
+        "avg_width_g_per_km": 54.21
+      },
+      "Pickup Truck - Small": {
+        "count": 82,
+        "row_cqr_coverage": 0.8293,
+        "avg_width_g_per_km": 72.48
+      },
+      "Pickup Truck - Standard": {
+        "count": 146,
+        "row_cqr_coverage": 0.8356,
+        "avg_width_g_per_km": 70.99
+      },
+      "SUV - Small": {
+        "count": 432,
+        "row_cqr_coverage": 0.9514,
+        "avg_width_g_per_km": 64.32
+      },
+      "SUV - Standard": {
+        "count": 243,
+        "row_cqr_coverage": 0.9012,
+        "avg_width_g_per_km": 80.48
+      },
+      "Special Purpose Vehicle": {
+        "count": 17,
+        "row_cqr_coverage": 0.7647,
+        "avg_width_g_per_km": 56.99
+      },
+      "Station wagon - Small": {
+        "count": 38,
+        "row_cqr_coverage": 0.7895,
+        "avg_width_g_per_km": 54.49
+      },
+      "Subcompact": {
+        "count": 156,
+        "row_cqr_coverage": 0.8654,
+        "avg_width_g_per_km": 67.06
+      },
+      "Two-seater": {
+        "count": 116,
+        "row_cqr_coverage": 0.7241,
+        "avg_width_g_per_km": 74.98
+      },
+      "Van - Passenger": {
+        "count": 11,
+        "row_cqr_coverage": 1.0,
+        "avg_width_g_per_km": 137.77
+      }
+    },
+    "scope_note": "Coverage measured on NRCan Canadian test split only \u2014 NOT guaranteed 90% coverage for Indian-market vehicles."
   },
   "cv_results": [
     {
@@ -35,7 +134,7 @@
       "cv_rmse_std": 0.686,
       "cv_r2_mean": 0.8874,
       "cv_r2_std": 0.0067,
-      "cv_time_s": 4.97
+      "cv_time_s": 17.2
     },
     {
       "name": "LightGBM",
@@ -45,7 +144,7 @@
       "cv_rmse_std": 0.807,
       "cv_r2_mean": 0.8866,
       "cv_r2_std": 0.0086,
-      "cv_time_s": 2.27
+      "cv_time_s": 4.1
     },
     {
       "name": "RandomForest",
@@ -55,7 +154,7 @@
       "cv_rmse_std": 0.653,
       "cv_r2_mean": 0.8806,
       "cv_r2_std": 0.0082,
-      "cv_time_s": 2.84
+      "cv_time_s": 2.92
     },
     {
       "name": "Ridge",
@@ -65,7 +164,7 @@
       "cv_rmse_std": 1.79,
       "cv_r2_mean": 0.8222,
       "cv_r2_std": 0.0175,
-      "cv_time_s": 0.14
+      "cv_time_s": 0.12
     },
     {
       "name": "LinearRegression",
@@ -75,7 +174,7 @@
       "cv_rmse_std": 1.774,
       "cv_r2_mean": 0.8219,
       "cv_r2_std": 0.0174,
-      "cv_time_s": 0.18
+      "cv_time_s": 0.15
     },
     {
       "name": "DummyBaseline",
@@ -85,7 +184,7 @@
       "cv_rmse_std": 1.535,
       "cv_r2_mean": -0.0141,
       "cv_r2_std": 0.0187,
-      "cv_time_s": 0.12
+      "cv_time_s": 0.11
     }
   ],
   "global_shap_importance": [
@@ -316,12 +415,12 @@
     ]
   },
   "efficiency": {
-    "fit_time_ms": 889.9,
-    "inference_ms_per_row": 0.0118,
+    "fit_time_ms": 1334.6,
+    "inference_ms_per_row": 0.0192,
     "hardware": "CPU-only lightweight tabular model"
   },
   "sklearn_version": "1.6.1",
-  "trained_at_utc": "2026-12-31T10:10:31.293034+00:00",
+  "trained_at_utc": "2027-01-02T19:28:21.898408+00:00",
   "limitations": [
     "Training uses the NRCan / CO2 Emissions Canada dataset, which reflects North American test cycles rather than Indian ARAI / MIDC drive cycles.",
     "Spec-only ML applies to 4W ICE/CNG/Hybrid tailpipe CO2; EVs use CEA v22.0 FY 2025\u201326 national grid intensity (675 gCO2/kWh) and transparent charging/T&D formulas.",

@@ -16,7 +16,105 @@
     "target_coverage": 0.9,
     "empirical_test_coverage": 0.9038,
     "avg_interval_width_g_per_km": 69.48,
-    "cqr_q_hat": 7.978
+    "cqr_q_hat": 7.978,
+    "group_level_q_hat": 17.091,
+    "group_level_test_coverage": 0.9403,
+    "group_level_avg_width_g_per_km": 87.71,
+    "coverage_by_fuel": {
+      "Diesel": {
+        "count": 49,
+        "row_cqr_coverage": 0.9388,
+        "avg_width_g_per_km": 73.05
+      },
+      "E85": {
+        "count": 70,
+        "row_cqr_coverage": 0.9571,
+        "avg_width_g_per_km": 62.63
+      },
+      "Petrol": {
+        "count": 1016,
+        "row_cqr_coverage": 0.9134,
+        "avg_width_g_per_km": 65.45
+      },
+      "Premium Petrol": {
+        "count": 893,
+        "row_cqr_coverage": 0.8869,
+        "avg_width_g_per_km": 74.41
+      }
+    },
+    "coverage_by_class": {
+      "Compact": {
+        "count": 266,
+        "row_cqr_coverage": 0.9398,
+        "avg_width_g_per_km": 66.79
+      },
+      "Full-size": {
+        "count": 116,
+        "row_cqr_coverage": 0.8707,
+        "avg_width_g_per_km": 63.94
+      },
+      "Mid-size": {
+        "count": 306,
+        "row_cqr_coverage": 0.9608,
+        "avg_width_g_per_km": 72.34
+      },
+      "Minicompact": {
+        "count": 74,
+        "row_cqr_coverage": 0.9865,
+        "avg_width_g_per_km": 65.81
+      },
+      "Minivan": {
+        "count": 22,
+        "row_cqr_coverage": 0.8636,
+        "avg_width_g_per_km": 54.21
+      },
+      "Pickup Truck - Small": {
+        "count": 82,
+        "row_cqr_coverage": 0.8293,
+        "avg_width_g_per_km": 72.48
+      },
+      "Pickup Truck - Standard": {
+        "count": 146,
+        "row_cqr_coverage": 0.8356,
+        "avg_width_g_per_km": 70.99
+      },
+      "SUV - Small": {
+        "count": 432,
+        "row_cqr_coverage": 0.9514,
+        "avg_width_g_per_km": 64.32
+      },
+      "SUV - Standard": {
+        "count": 243,
+        "row_cqr_coverage": 0.9012,
+        "avg_width_g_per_km": 80.48
+      },
+      "Special Purpose Vehicle": {
+        "count": 17,
+        "row_cqr_coverage": 0.7647,
+        "avg_width_g_per_km": 56.99
+      },
+      "Station wagon - Small": {
+        "count": 38,
+        "row_cqr_coverage": 0.7895,
+        "avg_width_g_per_km": 54.49
+      },
+      "Subcompact": {
+        "count": 156,
+        "row_cqr_coverage": 0.8654,
+        "avg_width_g_per_km": 67.06
+      },
+      "Two-seater": {
+        "count": 116,
+        "row_cqr_coverage": 0.7241,
+        "avg_width_g_per_km": 74.98
+      },
+      "Van - Passenger": {
+        "count": 11,
+        "row_cqr_coverage": 1.0,
+        "avg_width_g_per_km": 137.77
+      }
+    },
+    "scope_note": "Coverage measured on NRCan Canadian test split only \u2014 NOT guaranteed 90% coverage for Indian-market vehicles."
   },
   "plots": [
     "pred_vs_actual.png",

@@ -96,7 +96,9 @@ Every prediction request is routed through the simplest, most defensible method:
 - **Winning spec-only ML:** `HistGradientBoosting`
   - 5-fold GroupKFold CV: `RMSE 20.47 ± 0.69` · `R² 0.8874`
   - Untouched test (`n=2,028`): `MAE 16.67` · `RMSE 24.16` · `R² 0.8207`
-  - CQR 90% interval empirical test coverage: **`90.4%`** (avg width `69.5 g/km`)
+  - CQR 90% interval empirical test coverage (NRCan test split only): **`90.4%`** row-level (avg width `69.5 g/km`, `q_hat 7.98`) · group-level max-score diagnostic **`94.0%`** (avg width `87.7 g/km`, `q_hat 17.09`).
+  - Per-fuel empirical coverage (row CQR): `Petrol 91.3% (n=1,016)` · `Premium Petrol 88.7% (n=893)` · `E85 95.7% (n=70)` · `Diesel 93.9% (n=49)`. Worst class coverage: `Two-seater 72.4% (n=116)`.
+  - Artifact consistency: `model_bundle.joblib` and `metadata.json` share `artifact_id` and `sklearn_version`, validated at startup by `validate_artifact_consistency()`.
 - **Runner-ups (CV RMSE):** `LightGBM 20.54`, `RandomForest 21.07`, `Ridge 25.73`, `LinearRegression 25.75`, `DummyBaseline 61.47`.
 - **Domain drift check:** `backend/src/carbon_predictor/drift.py` runs SciPy KS-tests / PSI and unseen-category rates comparing uploaded 4W ICE fleets against the training distribution.
 
@@ -105,8 +107,9 @@ Every prediction request is routed through the simplest, most defensible method:
 ## 5. Auth, Persistence, Reports & Security
 
 - **Guest-first access:** Core estimation, buyer comparison, and fleet auditing work without login.
-- **Optional Workspace Accounts:** Stdlib memory-hard **`scrypt`** password hashing (`N=16384, r=8, p=1`, 16-byte random salt) + signed HS256 JWT stored in `HttpOnly; SameSite=Lax` cookie (`COOKIE_SECURE=true` behind HTTPS) + Origin check on cookie-authenticated mutations.
-- **Production Guard & Rate Limiting:** `APP_ENV=production` / `REQUIRE_REAL_DATA=true` refuses `synthetic_fallback` artifacts unless `ALLOW_SYNTHETIC_MODEL=true`. Pure-Python sliding-window per-IP rate limiting protects `/auth/*`, `/audit`, `/predict`, and `/compare` (`429` + `Retry-After`).
+- **Optional Workspace Accounts:** Stdlib memory-hard **`scrypt`** password hashing (`N=16384, r=8, p=1`, 16-byte random salt) + signed HS256 JWT stored in `HttpOnly; SameSite=Lax` cookie (`COOKIE_SECURE` defaults to `true` when `APP_ENV=production`, `false` locally) + Origin check on cookie-authenticated mutations. `JWT_SECRET` (≥32 chars) is **mandatory** in production.
+- **Production Guard, Readiness & Rate Limiting:** `APP_ENV=production` / `REQUIRE_REAL_DATA=true` refuses `synthetic_fallback` artifacts unless `ALLOW_SYNTHETIC_MODEL=true`. `/health` runs a real `SELECT 1` DB connectivity probe; `/ready` returns `503` if either the model or DB is unavailable. Bounded pure-Python sliding-window per-IP rate limiting (`_MAX_RATE_BUCKETS = 4096`, stale eviction, trusted-proxy `X-Forwarded-For` handling via `TRUST_PROXY_HEADERS` / `TRUSTED_PROXIES`) protects `/auth/*`, `/audit`, `/predict`, and `/compare` (`429` + `Retry-After`).
+- **CSV Resource Protection:** `/audit` enforces max upload size (`10 MB`), max rows (`5,000`), max columns (`50`), and max cell length (`256` chars) before full audit processing.
 - **Database:** SQLAlchemy (`DATABASE_URL` env var). Uses SQLite locally (`backend/artifacts/gatimetric.db`) and swaps cleanly to PostgreSQL in production.
 - **Cross-user isolation:** All `/saved/*` queries scope strictly by `user_id`, returning `404` on foreign IDs to avoid enumeration.
 - **PDF Reports:** Pure-Python vector PDF generation via `reportlab` (no GTK/WeasyPrint DLL dependencies).

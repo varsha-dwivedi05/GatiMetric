@@ -786,15 +786,15 @@ export default function EstimatePage() {
                     </div>
                     <p className="mt-1.5 text-xs text-slate-600 tabular-nums flex flex-wrap items-center gap-1">
                       <span>
-                        ~90% interval:{" "}
+                        Estimated range:{" "}
                         <span className="font-mono font-medium text-slate-900">
                           {result.interval_low_g_per_km.toFixed(1)} –{" "}
                           {result.interval_high_g_per_km.toFixed(1)} g/km
                         </span>
                       </span>
                       <InfoTooltip
-                        label="About 90% CQR band"
-                        text="Conformalized Quantile Regression (CQR) gives a distribution-free ~90% prediction band calibrated on held-out vehicles when fuel consumption is missing. Physics/EV bands reflect ±4–15% operational tolerance."
+                        label="About estimated range"
+                        text="When mileage is blank, this shows a likely range estimated from vehicle specs — enter your actual km/L for exact fuel-based math. For direct fuel and EV calculations, the band reflects ±4–15% real-world variation."
                       />
                       <span className="text-slate-400">
                         · Tailpipe: {result.tailpipe_co2_g_per_km.toFixed(1)} g/km

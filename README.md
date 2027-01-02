@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Next.js_14-Frontend-0f172a?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 14" />
   <img src="https://img.shields.io/badge/scikit--learn_%7C_LightGBM-ML-0f766e?style=for-the-badge" alt="ML Stack" />
-  <img src="https://img.shields.io/badge/Tests-33%20Passing-16a34a?style=for-the-badge" alt="33 Passing Tests" />
+  <img src="https://img.shields.io/badge/Tests-36%20Passing-16a34a?style=for-the-badge" alt="36 Passing Tests" />
 </p>
 
 <p align="center">
@@ -78,7 +78,7 @@ Evaluated on **`10,060` real vehicle records** (`NRCan 2015–2024`, grouped by 
 | **Direct Fuel Math** *(mileage known)* | Test (`n=2,028`) | **3.41** | **4.05** | **0.9950** |
 | **HistGradientBoosting** *(winner, no mileage)* | 5-fold GroupKFold CV | 14.99 ± 0.49 | **20.47 ± 0.69** | 0.8874 |
 | **HistGradientBoosting** *(untouched test)* | Test (`n=2,028`) | **16.67** | **24.16** | **0.8207** |
-| **90% Prediction Interval (CQR)** | Test (`n=2,028`) | — | Width `69.5 g/km` | **90.4%** hit rate |
+| **90% Prediction Interval (CQR)** | Test (`n=2,028`) | — | Width `69.5 g/km` | **90.4%** hit rate *(group-level max: `94.0%`, width `87.7`)* |
 
 <sub>Other CV RMSE scores: LightGBM `20.54` · RandomForest `21.07` · Ridge `25.73` · LinearRegression `25.75` · DummyBaseline `61.47`.</sub>
 
@@ -146,7 +146,7 @@ $env:PYTHONPATH = "src;."
 
 ## Limitations & Next Steps
 
-- **4W proxy scope:** Spec-only ML uses NRCan `2015–2024` (North American test cycles) solely when mileage is blank; non-4W classes use 2015 India GHG Program factors. Per-fuel reliability varies (e.g. `Diesel n=49, R²=0.51` vs `Petrol n=1,016, R²=0.87`) and is flagged live in `/predict` and `/model-card`.
+- **4W proxy scope:** Spec-only ML uses NRCan `2015–2024` (North American test cycles) solely when mileage is blank; non-4W classes use 2015 India GHG Program factors. Per-fuel reliability and coverage vary (e.g. `Diesel n=49, R²=0.51, cov=93.9%`; `Petrol n=1,016, R²=0.87, cov=91.3%`; `Premium Petrol n=893, R²=0.76, cov=88.7%`) and are flagged live in `/predict` and `/model-card`. All CQR coverage numbers reflect NRCan test splits only — **not** guaranteed 90% Indian-market coverage.
 - **Grid boundary:** CEA busbar factors (`675 gCO₂/kWh`) exclude upstream coal mining/rail WTT (disclosed in the app with an optional ~15% grid-loss toggle).
 - **License & safety:** Released under the [MIT License](LICENSE). Includes a production startup guard (`REQUIRE_REAL_DATA=true` / `APP_ENV=production`) refusing unintended synthetic artifacts, plus per-IP sliding-window rate limiting on public endpoints.
 - **Directional sanity check:** `backend/scripts/indian_sanity_check.py` quantifies cross-market domain shift across `28` curated Indian 4W specs (diagnostic only — not formal ARAI validation): NRCan **over-predicts by `+37.4 g/km` mean bias** (`Petrol +26.9`, `Diesel +28.4`, `CNG +63.9`, `Hybrid +63.5`; `35.7%` band hit rate), confirming why direct Indian mileage input and OOD warnings matter.

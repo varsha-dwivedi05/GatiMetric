@@ -113,6 +113,8 @@ export interface PredictionResponse {
   ood_details: string[];
   slice_reliability_level?: "ok" | "caution" | "low" | null;
   slice_reliability_note?: string | null;
+  slice_fuel_sample_size?: number | null;
+  slice_class_sample_size?: number | null;
   caveats: string[];
   factor_source: string | null;
   top_drivers: DriverContribution[];

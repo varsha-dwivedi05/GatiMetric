@@ -7,6 +7,7 @@ from typing import Any
 
 import joblib
 import pandas as pd
+import sklearn
 
 from carbon_predictor.config import (
     DRIFT_REFERENCE_PATH,
@@ -17,6 +18,7 @@ from carbon_predictor.config import (
 )
 from carbon_predictor.data import derive_size_tier, parse_transmission
 from carbon_predictor.explain import build_tree_explainer, explain_single_prediction
+from carbon_predictor.features import RAW_SPEC_INPUT_COLS
 from carbon_predictor.physics import (
     check_consumption_anomaly,
     estimate_annual_energy_cost_inr,
@@ -31,6 +33,44 @@ from carbon_predictor.physics import (
 )
 from carbon_predictor.schemas import PredictionResponse, VehicleSpecInput
 
+REQUIRED_BUNDLE_KEYS = {
+    "point_model",
+    "q_low_model",
+    "q_high_model",
+    "cqr_q_hat",
+    "model_name",
+    "feature_cols",
+}
+
+
+def validate_artifact_consistency(bundle: dict[str, Any], metadata: dict[str, Any]) -> None:
+    """Verify model bundle and metadata match before serving predictions."""
+    missing = REQUIRED_BUNDLE_KEYS - set(bundle.keys())
+    if missing:
+        raise ValueError(f"Model bundle missing required components: {sorted(missing)}")
+    if str(bundle["model_name"]) != str(metadata.get("model_name")):
+        raise ValueError(
+            f"Model name mismatch: bundle={bundle['model_name']} "
+            f"vs metadata={metadata.get('model_name')}"
+        )
+    if list(bundle["feature_cols"]) != list(RAW_SPEC_INPUT_COLS):
+        raise ValueError("Model bundle feature schema does not match expected RAW_SPEC_INPUT_COLS.")
+    bundle_aid = bundle.get("artifact_id")
+    meta_aid = metadata.get("artifact_id")
+    if (bundle_aid or meta_aid) and bundle_aid != meta_aid:
+        raise ValueError(
+            f"Artifact ID mismatch: bundle={bundle_aid} vs metadata={meta_aid}. "
+            "Retrain so both files are generated together."
+        )
+    meta_sk = metadata.get("sklearn_version")
+    bundle_sk = bundle.get("sklearn_version")
+    if bundle_sk and meta_sk and bundle_sk != meta_sk:
+        raise ValueError(f"sklearn version mismatch: bundle={bundle_sk} vs metadata={meta_sk}")
+    if meta_sk and meta_sk != sklearn.__version__:
+        raise ValueError(
+            f"Runtime sklearn {sklearn.__version__} does not match trained artifact {meta_sk}."
+        )
+
 
 class CarbonEstimator:
     """Single-responsibility estimator shared by FastAPI, tests, and CLI."""
@@ -42,6 +82,7 @@ class CarbonEstimator:
             )
         self.bundle: dict[str, Any] = joblib.load(bundle_path)
         self.metadata: dict[str, Any] = json.loads(metadata_path.read_text(encoding="utf-8"))
+        validate_artifact_consistency(self.bundle, self.metadata)
         self.point_model = self.bundle["point_model"]
         self.q_low_model = self.bundle["q_low_model"]
         self.q_high_model = self.bundle["q_high_model"]
@@ -116,17 +157,20 @@ class CarbonEstimator:
 
     def _assess_slice_reliability(
         self, fuel_type: str, vehicle_class: str
-    ) -> tuple[str | None, str | None]:
-        """Return honest per-fuel/class reliability rating from held-out test slices."""
+    ) -> tuple[str | None, str | None, int | None, int | None]:
+        """Return honest per-fuel/class reliability rating and sample counts from test slices."""
         lookup_fuel = "Petrol" if fuel_type == "Petrol (E20)" else fuel_type
         fuel_map = {row["group"]: row for row in self.metadata.get("slice_metrics_by_fuel", [])}
         class_map = {row["group"]: row for row in self.metadata.get("slice_metrics_by_class", [])}
         notes: list[str] = []
         level = "ok"
+        fuel_n: int | None = None
+        class_n: int | None = None
 
         f_slice = fuel_map.get(lookup_fuel)
         if f_slice:
             r2, rmse, n = float(f_slice["r2"]), float(f_slice["rmse"]), int(f_slice["count"])
+            fuel_n = n
             if r2 < 0.65 or n < 60:
                 level = "low"
                 notes.append(
@@ -143,6 +187,7 @@ class CarbonEstimator:
         c_slice = class_map.get(vehicle_class)
         if c_slice:
             r2, rmse, n = float(c_slice["r2"]), float(c_slice["rmse"]), int(c_slice["count"])
+            class_n = n
             if r2 < 0.60 or rmse > 35.0:
                 level = "low"
                 notes.append(
@@ -158,8 +203,8 @@ class CarbonEstimator:
                 )
 
         if not notes:
-            return "ok", None
-        return level, " ".join(notes)
+            return "ok", None, fuel_n, class_n
+        return level, " ".join(notes), fuel_n, class_n
 
     def predict(
         self,
@@ -185,6 +230,8 @@ class CarbonEstimator:
         ood_details: list[str] = []
         slice_level: str | None = None
         slice_note: str | None = None
+        slice_fuel_n: int | None = None
+        slice_class_n: int | None = None
         caveats: list[str] = []
         factor_source: str | None = None
         drivers = []
@@ -415,7 +462,9 @@ class CarbonEstimator:
                 )
 
             mode = "ml_spec"
-            slice_level, slice_note = self._assess_slice_reliability(spec.fuel_type, canon_class)
+            slice_level, slice_note, slice_fuel_n, slice_class_n = self._assess_slice_reliability(
+                spec.fuel_type, canon_class
+            )
             if include_explanations:
                 drivers = explain_single_prediction(
                     self.point_model,
@@ -455,6 +504,8 @@ class CarbonEstimator:
             ood_details=ood_details,
             slice_reliability_level=slice_level,  # type: ignore[arg-type]
             slice_reliability_note=slice_note,
+            slice_fuel_sample_size=slice_fuel_n,
+            slice_class_sample_size=slice_class_n,
             caveats=caveats,
             factor_source=factor_source,
             top_drivers=drivers,

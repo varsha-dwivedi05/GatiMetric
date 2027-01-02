@@ -29,8 +29,16 @@ SCRYPT_R = 8
 SCRYPT_P = 1
 
 
+def _is_production() -> bool:
+    return os.getenv("APP_ENV", "").strip().lower() in {"prod", "production"}
+
+
 def _get_jwt_secret() -> bytes:
     env_secret = os.getenv("JWT_SECRET")
+    if _is_production():
+        if not env_secret or len(env_secret) < 32:
+            raise RuntimeError("Production requires JWT_SECRET of at least 32 characters.")
+        return env_secret.encode("utf-8")
     if env_secret and len(env_secret) >= 16:
         return env_secret.encode("utf-8")
     JWT_SECRET_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -125,7 +133,8 @@ def decode_access_token(token: str) -> dict[str, Any]:
 
 
 def set_session_cookie(response: Response, token: str) -> None:
-    secure = os.getenv("COOKIE_SECURE", "false").lower() == "true"
+    default_secure = "true" if _is_production() else "false"
+    secure = os.getenv("COOKIE_SECURE", default_secure).strip().lower() == "true"
     response.set_cookie(
         key=SESSION_COOKIE_NAME,
         value=token,

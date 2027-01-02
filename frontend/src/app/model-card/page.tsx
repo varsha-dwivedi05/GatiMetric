@@ -128,17 +128,17 @@ export default function ModelCardPage() {
 
         <div className="card p-5">
           <p className="text-xs text-slate-500 flex items-center gap-1">
-            90% CQR Test Coverage
+            90% CQR Coverage (NRCan)
             <InfoTooltip
               label="About CQR coverage"
-              text="Share of untouched held-out vehicles whose actual CO₂ fell inside the conformalized 90% prediction interval."
+              text="Share of untouched NRCan (Canadian) test vehicles whose actual CO₂ fell inside the conformalized 90% band. This is NOT guaranteed coverage on Indian-market vehicles."
             />
           </p>
           <p className="mt-1 font-mono text-2xl font-bold text-tealbrand tabular-nums">
             {(info.interval_calibration.empirical_test_coverage * 100).toFixed(1)}%
           </p>
           <p className="text-[11px] text-slate-500 tabular-nums">
-            Avg width: {info.interval_calibration.avg_interval_width_g_per_km.toFixed(1)} g/km
+            Width: {info.interval_calibration.avg_interval_width_g_per_km.toFixed(1)} g/km · NRCan split only
           </p>
         </div>
 

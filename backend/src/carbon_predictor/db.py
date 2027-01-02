@@ -28,6 +28,7 @@ from sqlalchemy import (
     event,
     insert,
     select,
+    text,
 )
 from sqlalchemy.exc import IntegrityError
 
@@ -142,6 +143,17 @@ def init_db(database_url: str | None = None) -> None:
     """Create tables idempotently on SQLite or PostgreSQL."""
     engine = get_engine(database_url)
     metadata.create_all(engine)
+
+
+def check_db_ready(database_url: str | None = None) -> bool:
+    """Lightweight connectivity probe (SELECT 1) for /health and /ready."""
+    try:
+        engine = get_engine(database_url)
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return True
+    except Exception:
+        return False
 
 
 def _now_iso() -> str:
